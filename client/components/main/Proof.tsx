@@ -12,6 +12,7 @@ import {
 } from 'motion/react';
 import { ArrowRight, Check, Minus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { useSession } from '@/hooks/useSession';
 
 const stats = [
   {
@@ -92,6 +93,9 @@ const Counter = ({ value }: { value: number }) => {
 };
 
 export const Proof = () => {
+  const { data, isSuccess } = useSession();
+  const destination = isSuccess && data.success ? '/chat' : '/login';
+
   return (
     <section
       id='proof'
@@ -270,7 +274,7 @@ export const Proof = () => {
                   asChild
                   className='group/cta rounded-4xl bg-emerald-700 text-white hover:bg-emerald-800 dark:hover:bg-emerald-800 has-[>svg]:px-6'
                 >
-                  <Link href='/chat' className='inline-flex items-center gap-2'>
+                  <Link href={destination} className='inline-flex items-center gap-2'>
                     Try on your next PR
                     <ArrowRight className='size-4 transition-transform duration-300 group-hover/cta:translate-x-0.5' />
                   </Link>

@@ -18,9 +18,9 @@ import Image from 'next/image';
 import { useTheme } from 'next-themes';
 import { Switch } from '@/components/ui/switch';
 import { useIsSignedin } from '@/store/AuthStates';
-import api from '@/lib/axios';
 import { GoogleSignOut } from '@/lib/client-auth';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useSession } from '@/hooks/useSession';
 
 export default function Navbar() {
   const queryClient = useQueryClient();
@@ -36,14 +36,7 @@ export default function Navbar() {
     setMounted(true);
   }, []);
 
-  const { data, isSuccess } = useQuery({
-    queryKey: ['checksignedin'],
-    queryFn: async () => {
-      const response = await api.get('/api/checkvalidsession');
-      return response.data;
-    },
-    staleTime: 10000 * 60 * 10,
-  });
+  const { data, isSuccess } = useSession();
 
   const isSignedIn = isSuccess && Boolean(data?.success);
 
@@ -156,7 +149,7 @@ export default function Navbar() {
                 asChild
                 className='bg-emerald-700 text-base text-white hover:bg-emerald-800 dark:hover:bg-emerald-800'
               >
-                <Link href='/chat'>Get Started</Link>
+                <Link href={isSignedIn ? '/chat' : '/login'}>Get Started</Link>
               </Button>
             </div>
             {/* Theme toggle */}
@@ -257,7 +250,7 @@ export default function Navbar() {
                   className='w-full bg-emerald-700 text-base text-white hover:bg-emerald-800'
                   asChild
                 >
-                  <Link href='/chat'>Get Started</Link>
+                  <Link href={isSignedIn ? '/chat' : '/login'}>Get Started</Link>
                 </Button>
               </div>
             </nav>

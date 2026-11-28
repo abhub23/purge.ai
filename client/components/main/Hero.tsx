@@ -4,8 +4,12 @@ import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import VideoDialog from './VideoDialog';
+import { useSession } from '@/hooks/useSession';
 
 export default function Hero() {
+  const { data, isSuccess } = useSession();
+  const destination = isSuccess && data.success ? '/chat' : '/login';
+
   return (
     <section className='relative flex flex-col items-center justify-center space-y-4 pt-20 pb-24 lg:pt-28 lg:pb-32'>
       <div className='relative mx-auto flex max-w-245 flex-col items-center space-y-2 text-center'>
@@ -31,7 +35,7 @@ export default function Hero() {
           className='group/cta h-12 w-full bg-emerald-700 px-8 text-base text-white hover:bg-emerald-800 sm:h-10 sm:w-auto sm:px-6 sm:text-sm lg:h-12 lg:px-6 lg:text-lg dark:bg-emerald-700 dark:text-white dark:hover:bg-emerald-800'
           asChild
         >
-          <Link href='/chat' className='inline-flex items-center gap-2'>
+          <Link href={destination} className='inline-flex items-center gap-2'>
             Start Free
             <ArrowRight className='size-5 transition-transform duration-300 group-hover/cta:translate-x-0.5 sm:size-4 lg:size-5' />
           </Link>
