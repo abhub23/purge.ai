@@ -76,7 +76,10 @@ const AIChat = () => {
   const lastPrUrlRef = useRef<string | null>(null);
   const { messages, sendMessage, status, error, stop, regenerate, clearError, setMessages } =
     useChat({
-      transport: new TextStreamChatTransport({ api: `${BACKEND_URL}/api/chat` }),
+      transport: new TextStreamChatTransport({
+        api: `${BACKEND_URL}/api/chat`,
+        credentials: 'include',
+      }),
     });
 
   const prUrl = useMemo(() => extractGithubPrUrl(input), [input]);
