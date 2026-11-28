@@ -1,5 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "installCommand": "bun install",
-  "buildCommand": "bun --filter server build"
+  "buildCommand": "bun --filter db build && bun --filter server build",
+  "functions": {
+    "server.mts": {
+      "includeFiles": "db/dist/**"
+    }
+  }
 }
