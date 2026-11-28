@@ -4,6 +4,6 @@
     "rootDir": ".",
     "noEmit": true
   },
-  "include": ["server.ts", "server/**/*.ts"],
+  "include": ["server.mts", "server/**/*.ts"],
   "exclude": ["node_modules", "server/node_modules", "server/dist"]
 }
