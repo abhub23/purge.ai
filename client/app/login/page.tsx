@@ -23,7 +23,7 @@ export default function LoginPage() {
       />
 
       <div className='relative z-10 flex flex-1 items-center justify-center px-6 py-4 sm:py-12'>
-        <div className='w-full max-w-[400px]'>
+        <div className='w-full max-w-100'>
           <div className='mb-5 flex items-center justify-center gap-3 sm:mb-8'>
             <span className='h-px w-8 bg-emerald-600 dark:bg-emerald-400' />
             <span className='text-muted-foreground font-mono text-[10px] tracking-[0.2em] uppercase'>
