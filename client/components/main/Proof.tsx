@@ -102,11 +102,6 @@ export const Proof = () => {
       aria-labelledby='proof-heading'
       className='relative overflow-hidden scroll-mt-24 py-20 md:py-24'
     >
-      {/* ambient accents */}
-      <div
-        aria-hidden='true'
-        className='pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-foreground/15 to-transparent'
-      />
       <div
         aria-hidden='true'
         className='pointer-events-none absolute top-1/4 left-1/2 h-[420px] w-[820px] -translate-x-1/2 rounded-full bg-foreground/[0.045] blur-[120px]'
@@ -188,10 +183,6 @@ export const Proof = () => {
             </span>
 
             <div className={`${cardClass} border-border/60 bg-muted/20`}>
-              <div
-                aria-hidden='true'
-                className='pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-foreground/10 to-transparent'
-              />
               <div className='flex items-center gap-2.5'>
                 <span className='bg-muted text-muted-foreground flex size-6 items-center justify-center rounded-full'>
                   <Minus className='size-3.5' />
@@ -217,10 +208,6 @@ export const Proof = () => {
               <div
                 aria-hidden='true'
                 className='pointer-events-none absolute inset-0 bg-gradient-to-br from-emerald-500/[0.06] via-transparent to-transparent'
-              />
-              <div
-                aria-hidden='true'
-                className='pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-emerald-500/30 to-transparent'
               />
               <div className='relative flex items-center gap-2.5'>
                 <span className='flex size-6 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'>
@@ -252,10 +239,6 @@ export const Proof = () => {
             transition={{ duration: 0.6, ease: 'easeOut', delay: 0.18 }}
             className='border-border/60 bg-card relative mt-5 overflow-hidden rounded-2xl border p-8 lg:p-12'
           >
-            <div
-              aria-hidden='true'
-              className='pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-foreground/15 to-transparent'
-            />
             <div
               aria-hidden='true'
               className='pointer-events-none absolute -top-24 left-1/2 h-64 w-[560px] -translate-x-1/2 rounded-full bg-foreground/[0.07] blur-[100px]'

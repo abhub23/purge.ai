@@ -96,10 +96,6 @@ const BentoCard = ({ index, className, children }: BentoCardProps) => {
               'radial-gradient(480px circle at var(--spotlight-x, 50%) var(--spotlight-y, 0%), color-mix(in oklab, var(--foreground) 6%, transparent), transparent 45%)',
           }}
         />
-        <div
-          aria-hidden='true'
-          className='via-foreground/15 pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent to-transparent'
-        />
         <div className='relative flex min-h-0 flex-1 flex-col'>{children}</div>
       </div>
     </motion.div>
