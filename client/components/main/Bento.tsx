@@ -1,5 +1,3 @@
-'use client';
-
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -14,7 +12,7 @@ import {
   Sparkles,
   TriangleAlert,
 } from 'lucide-react';
-import { useRef, type MouseEvent, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { cn } from 'cn';
 
 const findings = [
@@ -62,32 +60,11 @@ type BentoCardProps = {
 };
 
 const BentoCard = ({ className, children }: BentoCardProps) => {
-  const cardRef = useRef<HTMLDivElement>(null);
-
-  const handleMouseMove = (event: MouseEvent<HTMLDivElement>) => {
-    const node = cardRef.current;
-    if (!node) return;
-
-    const rect = node.getBoundingClientRect();
-    node.style.setProperty('--spotlight-x', `${event.clientX - rect.left}px`);
-    node.style.setProperty('--spotlight-y', `${event.clientY - rect.top}px`);
-  };
-
   return (
     <div className={className}>
       <div
-        ref={cardRef}
-        onMouseMove={handleMouseMove}
         className='group border-border/80 bg-card hover:border-foreground/20 relative flex h-full flex-col overflow-hidden rounded-2xl border p-5 shadow-xs transition-colors duration-300 sm:p-6'
       >
-        <div
-          aria-hidden='true'
-          className='pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100'
-          style={{
-            background:
-              'radial-gradient(480px circle at var(--spotlight-x, 50%) var(--spotlight-y, 0%), color-mix(in oklab, var(--foreground) 6%, transparent), transparent 45%)',
-          }}
-        />
         <div className='relative flex min-h-0 flex-1 flex-col'>{children}</div>
       </div>
     </div>

@@ -1,6 +1,8 @@
 'use client';
 
 import Link from 'next/link';
+import { useEffect, useRef } from 'react';
+import { motion, useInView, useMotionValue, useSpring, useTransform } from 'motion/react';
 import { ArrowRight, Check, Minus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useSession } from '@/hooks/useSession';
@@ -63,6 +65,24 @@ const RowLabel = ({ children }: { children: string }) => (
   </div>
 );
 
+const Counter = ({ value }: { value: number }) => {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, margin: '-60px' });
+  const motionValue = useMotionValue(0);
+  const spring = useSpring(motionValue, { stiffness: 70, damping: 22, mass: 0.7 });
+  const text = useTransform(spring, (latest) => `${Math.round(latest)}`);
+
+  useEffect(() => {
+    if (inView) motionValue.set(value);
+  }, [inView, motionValue, value]);
+
+  return (
+    <motion.span ref={ref} aria-hidden className='font-display tabular-nums'>
+      {text}
+    </motion.span>
+  );
+};
+
 export const Proof = () => {
   const { data, isSuccess } = useSession();
   const destination = isSuccess && data.success ? '/chat' : '/login';
@@ -110,9 +130,7 @@ export const Proof = () => {
                   {stat.value}
                   {stat.suffix}
                 </span>
-                <span aria-hidden className='font-display tabular-nums'>
-                  {stat.value}
-                </span>
+                <Counter value={stat.value} />
                 {stat.suffix && (
                   <span
                     aria-hidden='true'
