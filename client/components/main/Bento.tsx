@@ -14,7 +14,6 @@ import {
   Sparkles,
   TriangleAlert,
 } from 'lucide-react';
-import { motion, MotionConfig } from 'motion/react';
 import { useRef, type MouseEvent, type ReactNode } from 'react';
 import { cn } from 'cn';
 
@@ -58,12 +57,11 @@ const panelBarClass =
   'flex items-center gap-2 border-b border-border/70 bg-muted/40 px-3 py-2 dark:bg-foreground/[0.04]';
 
 type BentoCardProps = {
-  index: number;
   className?: string;
   children: ReactNode;
 };
 
-const BentoCard = ({ index, className, children }: BentoCardProps) => {
+const BentoCard = ({ className, children }: BentoCardProps) => {
   const cardRef = useRef<HTMLDivElement>(null);
 
   const handleMouseMove = (event: MouseEvent<HTMLDivElement>) => {
@@ -76,13 +74,7 @@ const BentoCard = ({ index, className, children }: BentoCardProps) => {
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 24, filter: 'blur(6px)' }}
-      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.6, delay: Math.min(index * 0.07, 0.21), ease: 'easeOut' }}
-      className={className}
-    >
+    <div className={className}>
       <div
         ref={cardRef}
         onMouseMove={handleMouseMove}
@@ -98,7 +90,7 @@ const BentoCard = ({ index, className, children }: BentoCardProps) => {
         />
         <div className='relative flex min-h-0 flex-1 flex-col'>{children}</div>
       </div>
-    </motion.div>
+    </div>
   );
 };
 
@@ -455,90 +447,82 @@ export const Bento = () => {
       aria-labelledby='features-heading'
       className='relative -mt-30 scroll-mt-24 py-20 md:py-24'
     >
-      <MotionConfig reducedMotion='user'>
-        <div className='mx-auto max-w-300 px-4 sm:px-6 lg:px-6 xl:px-0'>
-          <motion.div
-            initial={{ opacity: 0, y: 18, filter: 'blur(4px)' }}
-            whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.5, ease: 'easeOut' }}
-            className='mt-12 grid gap-6 lg:mt-18 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:items-start lg:gap-12'
-          >
-            <div className='translate-x-4'>
-              <p className='text-muted-foreground font-mono text-[10px] tracking-[0.22em] uppercase'>
-                <span className='text-foreground/30'>//</span> The review pipeline
-              </p>
-              <h2
-                id='features-heading'
-                className='mt-5 text-3xl leading-[1.05] font-semibold tracking-tight text-balance sm:text-4xl lg:text-5xl'
-              >
-                From diff to done.
-              </h2>
-            </div>
-          </motion.div>
-
-          <div className='mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:mt-8 lg:grid-cols-12 lg:grid-rows-[21.5rem_21.5rem_18rem] lg:gap-5'>
-            <BentoCard index={0} className='md:col-span-2 lg:col-span-7 lg:row-span-2'>
-              <StepLabel step='01' label='Review' />
-              <h3 className='mt-4 text-2xl leading-tight font-semibold tracking-tight lg:text-3xl'>
-                Not a summary. A review.
-              </h3>
-              <p className='text-muted-foreground mt-2 max-w-lg text-sm leading-relaxed lg:text-[15px]'>
-                It reads every changed file in context, then flags what would actually block the
-                merge.
-              </p>
-              <div className='mt-6 flex min-h-0 flex-1 flex-col'>
-                <ReviewPanel />
-              </div>
-            </BentoCard>
-
-            <BentoCard index={1} className='lg:col-span-5'>
-              <StepLabel step='02' label='Understand' />
-              <h3 className='mt-4 text-xl leading-tight font-semibold tracking-tight lg:text-2xl'>
-                The diff doesn&apos;t lie.
-              </h3>
-              <p className='text-muted-foreground mt-2 max-w-md text-sm leading-relaxed'>
-                PurgeAI reasons over every changed line — and the code around it — not just the PR
-                title.
-              </p>
-              <div className='mt-auto pt-4'>
-                <DiffPreview />
-              </div>
-            </BentoCard>
-
-            <BentoCard index={2} className='lg:col-span-5'>
-              <StepLabel step='03' label='Comment' />
-              <h3 className='mt-4 text-xl leading-tight font-semibold tracking-tight lg:text-2xl'>
-                Comments that end the thread.
-              </h3>
-              <p className='text-muted-foreground mt-2 max-w-md text-sm leading-relaxed'>
-                Feedback lands on the line — fix included.
-              </p>
-              <div className='mt-auto pt-4'>
-                <CommentPreview />
-              </div>
-            </BentoCard>
-
-            <BentoCard index={3} className='md:col-span-2 lg:col-span-12'>
-              <div className='grid h-full lg:grid-cols-[minmax(0,0.68fr)_minmax(0,1.32fr)] lg:items-center lg:gap-10'>
-                <div>
-                  <StepLabel step='04' label='Merge' />
-                  <h3 className='mt-3 text-2xl leading-tight font-semibold tracking-tight lg:text-[28px]'>
-                    Green means merged.
-                  </h3>
-                  <p className='text-muted-foreground mt-2 max-w-md text-sm leading-relaxed'>
-                    Passing checks get approved and landed automatically. Failing ones come back
-                    with exactly what to fix.
-                  </p>
-                </div>
-                <div className='mt-5 lg:mt-0'>
-                  <MergePanel />
-                </div>
-              </div>
-            </BentoCard>
+      <div className='mx-auto max-w-300 px-4 sm:px-6 lg:px-6 xl:px-0'>
+        <div className='mt-12 grid gap-6 lg:mt-18 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:items-start lg:gap-12'>
+          <div className='translate-x-4'>
+            <p className='text-muted-foreground font-mono text-[10px] tracking-[0.22em] uppercase'>
+              <span className='text-foreground/30'>//</span> The review pipeline
+            </p>
+            <h2
+              id='features-heading'
+              className='mt-5 text-3xl leading-[1.05] font-semibold tracking-tight text-balance sm:text-4xl lg:text-5xl'
+            >
+              From diff to done.
+            </h2>
           </div>
         </div>
-      </MotionConfig>
+
+        <div className='mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:mt-8 lg:grid-cols-12 lg:grid-rows-[21.5rem_21.5rem_18rem] lg:gap-5'>
+          <BentoCard className='md:col-span-2 lg:col-span-7 lg:row-span-2'>
+            <StepLabel step='01' label='Review' />
+            <h3 className='mt-4 text-2xl leading-tight font-semibold tracking-tight lg:text-3xl'>
+              Not a summary. A review.
+            </h3>
+            <p className='text-muted-foreground mt-2 max-w-lg text-sm leading-relaxed lg:text-[15px]'>
+              It reads every changed file in context, then flags what would actually block the
+              merge.
+            </p>
+            <div className='mt-6 flex min-h-0 flex-1 flex-col'>
+              <ReviewPanel />
+            </div>
+          </BentoCard>
+
+          <BentoCard className='lg:col-span-5'>
+            <StepLabel step='02' label='Understand' />
+            <h3 className='mt-4 text-xl leading-tight font-semibold tracking-tight lg:text-2xl'>
+              The diff doesn&apos;t lie.
+            </h3>
+            <p className='text-muted-foreground mt-2 max-w-md text-sm leading-relaxed'>
+              PurgeAI reasons over every changed line — and the code around it — not just the PR
+              title.
+            </p>
+            <div className='mt-auto pt-4'>
+              <DiffPreview />
+            </div>
+          </BentoCard>
+
+          <BentoCard className='lg:col-span-5'>
+            <StepLabel step='03' label='Comment' />
+            <h3 className='mt-4 text-xl leading-tight font-semibold tracking-tight lg:text-2xl'>
+              Comments that end the thread.
+            </h3>
+            <p className='text-muted-foreground mt-2 max-w-md text-sm leading-relaxed'>
+              Feedback lands on the line — fix included.
+            </p>
+            <div className='mt-auto pt-4'>
+              <CommentPreview />
+            </div>
+          </BentoCard>
+
+          <BentoCard className='md:col-span-2 lg:col-span-12'>
+            <div className='grid h-full lg:grid-cols-[minmax(0,0.68fr)_minmax(0,1.32fr)] lg:items-center lg:gap-10'>
+              <div>
+                <StepLabel step='04' label='Merge' />
+                <h3 className='mt-3 text-2xl leading-tight font-semibold tracking-tight lg:text-[28px]'>
+                  Green means merged.
+                </h3>
+                <p className='text-muted-foreground mt-2 max-w-md text-sm leading-relaxed'>
+                  Passing checks get approved and landed automatically. Failing ones come back with
+                  exactly what to fix.
+                </p>
+              </div>
+              <div className='mt-5 lg:mt-0'>
+                <MergePanel />
+              </div>
+            </div>
+          </BentoCard>
+        </div>
+      </div>
     </section>
   );
 };
