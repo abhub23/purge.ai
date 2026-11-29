@@ -105,7 +105,7 @@ export const PricingCard: FC<PricingCardtype> = ({ tier, paymentFrequency }) => 
 
   return (
     <div
-      className='bg-background text-foreground relative mx-6 flex flex-col gap-7 overflow-hidden rounded-2xl border px-6 py-10 shadow lg:mx-0'
+      className='bg-card text-foreground relative mx-6 flex flex-col gap-7 overflow-hidden rounded-2xl border px-6 py-10 shadow lg:mx-0'
     >
       {/* Background Decoration */}
       {isPopular && <PopularBackground />}
@@ -152,6 +152,7 @@ export const PricingCard: FC<PricingCardtype> = ({ tier, paymentFrequency }) => 
       {/* Call to Action Button */}
       <Button
         variant='default'
+        size='lg'
         onClick={() => {
           if (tier.cta == 'Coming Soon') {
             toast.error('Coming Soon');
@@ -159,7 +160,7 @@ export const PricingCard: FC<PricingCardtype> = ({ tier, paymentFrequency }) => 
             handlePurchase(plan_id, price);
           }
         }}
-        className='relative z-10 h-fit w-full cursor-pointer rounded-lg'
+        className='relative z-10 h-12 w-full cursor-pointer rounded-lg bg-[#141413] text-lg text-[#f7f7f7] hover:bg-[#141413]'
       >
         {tier.cta}
       </Button>
