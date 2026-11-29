@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "bun --filter db build && bun run build",
+  "functions": {
+    "server.ts": {
+      "includeFiles": "../db/dist/**"
+    }
+  }
+}
