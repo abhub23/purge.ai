@@ -218,7 +218,7 @@ export default function ReviewWorkflowShowcase() {
                     return (
                       <motion.div
                         key={tile.label}
-                        className='border-border/70 bg-background/60 flex min-h-14 items-center justify-center gap-1.5 rounded-lg border px-1.5 py-2 text-center transition-colors hover:bg-muted/50 sm:min-h-[72px] sm:flex-col sm:gap-1'
+                        className='border-border/70 bg-background/60 flex min-h-14 items-center justify-center gap-1.5 rounded-lg border px-1.5 py-2 text-center transition-colors hover:bg-muted/50 sm:min-h-18 sm:flex-col sm:gap-1'
                         initial={{ opacity: 0, y: 6 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: index * 0.025, duration: 0.18 }}

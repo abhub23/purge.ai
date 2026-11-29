@@ -72,7 +72,7 @@ const BentoCard = ({ className, children }: BentoCardProps) => {
 
 const StepLabel = ({ step, label }: { step: string; label: string }) => (
   <div className='flex items-center gap-2.5 font-mono text-[9px] font-medium uppercase'>
-    <span className='border-border/80 bg-muted/30 text-foreground/60 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-[5px] border px-1 text-[9px] leading-none tracking-[0.08em]'>
+    <span className='border-border/80 bg-muted/30 text-foreground/60 inline-flex h-4.5 min-w-4.5 items-center justify-center rounded-[5px] border px-1 text-[9px] leading-none tracking-[0.08em]'>
       {step}
     </span>
     <span className='text-muted-foreground tracking-[0.2em]'>{label}</span>
@@ -90,11 +90,11 @@ const CodeLine = ({
 }) => (
   <div
     className={cn(
-      'relative flex items-start gap-2 px-2.5 font-mono text-[9px] leading-[1.5] sm:text-[10px]',
+      'relative flex items-start gap-2 px-2.5 font-mono text-[9px] leading-normal sm:text-[10px]',
       tone === 'add' && 'bg-emerald-500/[0.07]',
-      tone === 'remove' && 'bg-rose-500/[0.06]',
+      tone === 'remove' && 'bg-rose-500/6',
       tone === 'flag' &&
-        'bg-amber-500/[0.09] before:absolute before:inset-y-0 before:left-0 before:w-[2px] before:bg-amber-500'
+        'bg-amber-500/9 before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:bg-amber-500'
     )}
   >
     <span className='text-muted-foreground/40 w-4 shrink-0 text-right tabular-nums select-none'>
@@ -137,7 +137,7 @@ const ReviewPanel = () => (
     </div>
 
     {/* Tabs */}
-    <div className='border-border/60 text-muted-foreground/70 flex items-center gap-3 overflow-hidden border-b px-3.5 font-mono text-[8px] tracking-[0.1em] uppercase'>
+    <div className='border-border/60 text-muted-foreground/70 flex items-center gap-3 overflow-hidden border-b px-3.5 font-mono text-[8px] tracking-widest uppercase'>
       <span className='border-foreground text-foreground -mb-px border-b py-2'>Conversation</span>
       <span className='shrink-0'>
         Commits <span className='text-foreground/50'>4</span>
@@ -166,7 +166,7 @@ const ReviewPanel = () => (
           <span className='text-muted-foreground/60 ml-auto font-mono text-[8px]'>2m ago</span>
         </div>
 
-        <div className='border-border/60 bg-background/50 dark:bg-foreground/[0.02] mt-2.5 rounded-lg border px-2.5 py-2'>
+        <div className='border-border/60 bg-background/50 dark:bg-foreground/2 mt-2.5 rounded-lg border px-2.5 py-2'>
           <div className='flex items-center gap-1.5'>
             <Sparkles className='text-muted-foreground/50 size-2.5' />
             <span className='text-muted-foreground/60 font-mono text-[7px] tracking-[0.14em] uppercase'>
@@ -181,7 +181,7 @@ const ReviewPanel = () => (
 
         <div className='mt-3 flex items-center justify-between gap-3'>
           <span className='text-[10px] font-medium'>3 findings before merge</span>
-          <span className='shrink-0 rounded-full bg-rose-500/10 px-1.5 py-0.5 font-mono text-[7px] tracking-[0.1em] text-rose-600 uppercase dark:text-rose-400'>
+          <span className='shrink-0 rounded-full bg-rose-500/10 px-1.5 py-0.5 font-mono text-[7px] tracking-widest text-rose-600 uppercase dark:text-rose-400'>
             Changes requested
           </span>
         </div>
@@ -193,7 +193,7 @@ const ReviewPanel = () => (
             return (
               <div
                 key={finding.title}
-                className='border-border/50 bg-background/40 dark:bg-foreground/[0.02] flex items-center gap-2.5 rounded-lg border px-2.5 py-2'
+                className='border-border/50 bg-background/40 dark:bg-foreground/2 flex items-center gap-2.5 rounded-lg border px-2.5 py-2'
               >
                 <span className={cn('size-1.5 shrink-0 rounded-full', style.dot)} />
                 <div className='min-w-0 flex-1'>
@@ -217,7 +217,7 @@ const ReviewPanel = () => (
         </div>
       </div>
 
-      <div className='border-border/50 bg-background/40 dark:bg-foreground/[0.02] mt-3 rounded-lg border px-2.5 py-2'>
+      <div className='border-border/50 bg-background/40 dark:bg-foreground/2 mt-3 rounded-lg border px-2.5 py-2'>
         <div className='flex items-center justify-between'>
           <span className='text-muted-foreground/60 font-mono text-[7px] tracking-[0.14em] uppercase'>
             Files reviewed
@@ -296,7 +296,7 @@ const DiffPreview = () => (
       </div>
     </div>
 
-    <div className='mt-2 flex items-start gap-2 rounded-lg border border-amber-500/20 bg-amber-500/[0.06] px-2.5 py-2'>
+    <div className='mt-2 flex items-start gap-2 rounded-lg border border-amber-500/20 bg-amber-500/6 px-2.5 py-2'>
       <TriangleAlert className='mt-0.5 size-3 shrink-0 text-amber-600 dark:text-amber-400' />
       <div className='min-w-0'>
         <p className='text-foreground/90 text-[9.5px] leading-snug'>
@@ -330,18 +330,18 @@ const CommentPreview = () => (
       </CodeLine>
     </div>
 
-    <div className='border-border/60 bg-background/40 dark:bg-foreground/[0.02] border-t p-2.5'>
+    <div className='border-border/60 bg-background/40 dark:bg-foreground/2 border-t p-2.5'>
       <div className='flex items-center gap-1.5'>
         <Image
           src='/purgeailogo.webp'
           alt=''
           width={15}
           height={15}
-          className='ring-border/80 size-[15px] rounded-full ring-1'
+          className='ring-border/80 size-3.75 rounded-full ring-1'
         />
         <span className='text-[9.5px] font-medium'>PurgeAI</span>
         <span className='text-muted-foreground font-mono text-[8px]'>on line 42</span>
-        <span className='ml-auto shrink-0 font-mono text-[7px] tracking-[0.1em] text-rose-600 uppercase dark:text-rose-400'>
+        <span className='ml-auto shrink-0 font-mono text-[7px] tracking-widest text-rose-600 uppercase dark:text-rose-400'>
           High
         </span>
       </div>
@@ -349,7 +349,7 @@ const CommentPreview = () => (
         This signs out this device only. Other sessions stay valid — revoke them or rotate the
         token.
       </p>
-      <div className='mt-1.5 flex items-center gap-1 rounded-md border border-emerald-500/25 bg-emerald-500/[0.06] px-1.5 py-1 font-mono text-[8px]'>
+      <div className='mt-1.5 flex items-center gap-1 rounded-md border border-emerald-500/25 bg-emerald-500/6 px-1.5 py-1 font-mono text-[8px]'>
         <span className='shrink-0 text-emerald-600 dark:text-emerald-400'>+</span>
         <span className='text-foreground/80 truncate'>
           await db.session.deleteMany({'{'} where: {'{'} userId: session.userId {'}'} {'}'})
@@ -378,7 +378,7 @@ const MergePanel = () => (
         <ArrowRight className='text-muted-foreground/40 size-2.5 shrink-0 lg:size-3.5' />
         <span className='text-foreground shrink-0 font-mono text-[8.5px] lg:text-[11px]'>main</span>
       </div>
-      <span className='inline-flex shrink-0 items-center gap-1 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-1.5 py-0.5 font-mono text-[7.5px] tracking-[0.1em] text-emerald-700 uppercase lg:px-2.5 lg:py-1 lg:text-[9px] dark:text-emerald-300'>
+      <span className='inline-flex shrink-0 items-center gap-1 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-1.5 py-0.5 font-mono text-[7.5px] tracking-widest text-emerald-700 uppercase lg:px-2.5 lg:py-1 lg:text-[9px] dark:text-emerald-300'>
         <Check className='size-2 lg:size-3' />
         Merged
       </span>
@@ -396,14 +396,14 @@ const MergePanel = () => (
       ))}
     </div>
 
-    <div className='border-border/60 flex items-center justify-between gap-2 border-t bg-emerald-500/[0.04] px-3 py-2 lg:px-5 lg:py-3.5'>
+    <div className='border-border/60 flex items-center justify-between gap-2 border-t bg-emerald-500/4 px-3 py-2 lg:px-5 lg:py-3.5'>
       <div className='flex min-w-0 items-center gap-1.5 lg:gap-2.5'>
         <Image
           src='/purgeailogo.webp'
           alt=''
           width={15}
           height={15}
-          className='ring-border/80 size-[15px] rounded-full ring-1 lg:size-5'
+          className='ring-border/80 size-3.75 rounded-full ring-1 lg:size-5'
         />
         <span className='text-muted-foreground truncate text-[9px] lg:text-[11.5px]'>
           Approved by <span className='text-foreground'>PurgeAI</span>

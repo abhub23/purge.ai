@@ -95,7 +95,7 @@ export const Proof = () => {
     >
       <div
         aria-hidden='true'
-        className='bg-foreground/[0.045] pointer-events-none absolute top-1/4 left-1/2 h-[420px] w-[820px] -translate-x-1/2 rounded-full blur-[120px]'
+        className='bg-foreground/4.5 pointer-events-none absolute top-1/4 left-1/2 h-105 w-205 -translate-x-1/2 rounded-full blur-[120px]'
       />
 
       <div className='relative mx-auto max-w-300 px-4 sm:px-6 lg:px-6 xl:px-0'>
@@ -180,7 +180,7 @@ export const Proof = () => {
           <div className={`${cardClass} bg-card border-emerald-500/20 dark:border-emerald-400/20`}>
             <div
               aria-hidden='true'
-              className='pointer-events-none absolute inset-0 bg-gradient-to-br from-emerald-500/[0.06] via-transparent to-transparent'
+              className='pointer-events-none absolute inset-0 bg-linear-to-br from-emerald-500/6 via-transparent to-transparent'
             />
             <div className='relative flex items-center gap-2.5'>
               <span className='flex size-6 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'>
@@ -208,7 +208,7 @@ export const Proof = () => {
         <div className='border-border/60 bg-card relative mt-5 overflow-hidden rounded-2xl border p-8 lg:p-12'>
           <div
             aria-hidden='true'
-            className='bg-foreground/[0.07] pointer-events-none absolute -top-24 left-1/2 h-64 w-[560px] -translate-x-1/2 rounded-full blur-[100px]'
+            className='bg-foreground/[0.07] pointer-events-none absolute -top-24 left-1/2 h-64 w-140 -translate-x-1/2 rounded-full blur-[100px]'
           />
           <div className='relative flex flex-col items-center gap-6 text-center'>
             <h3 className='text-2xl leading-tight font-semibold tracking-tight text-balance sm:text-3xl lg:text-4xl'>
