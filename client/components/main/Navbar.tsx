@@ -21,6 +21,7 @@ import { useIsSignedin } from '@/store/AuthStates';
 import { GoogleSignOut } from '@/lib/client-auth';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useSession } from '@/hooks/useSession';
+import { toast } from 'sonner';
 
 export default function Navbar() {
   const queryClient = useQueryClient();
@@ -45,10 +46,15 @@ export default function Navbar() {
   const avatarUrl = (data?.image as string | undefined) ?? null;
   const initial = firstName?.[0]?.toUpperCase() ?? '';
 
-  const { mutate: handleSignOut } = useMutation({
+  const { mutate: handleSignOut, isPending: isSigningOut } = useMutation({
     mutationFn: GoogleSignOut,
     onSuccess: () => {
+      setIsSignOutOpen(false);
+      setIsMenuOpen(false);
       queryClient.invalidateQueries({ queryKey: ['checksignedin'] });
+    },
+    onError: () => {
+      toast.error('Unable to sign out. Please try again.');
     },
   });
 
@@ -258,7 +264,12 @@ export default function Navbar() {
         </div>
       )}
 
-      <Dialog open={isSignOutOpen} onOpenChange={setIsSignOutOpen}>
+      <Dialog
+        open={isSignOutOpen}
+        onOpenChange={(open) => {
+          if (!isSigningOut) setIsSignOutOpen(open);
+        }}
+      >
         <DialogContent className='bg-background max-w-88 backdrop-blur-none'>
           <DialogHeader>
             <DialogTitle className='text-lg font-normal'>
@@ -267,19 +278,16 @@ export default function Navbar() {
           </DialogHeader>
           <DialogFooter className='mt-2'>
             <DialogClose asChild>
-              <Button variant='outline' className='cursor-pointer'>
+              <Button variant='outline' className='cursor-pointer' disabled={isSigningOut}>
                 Cancel
               </Button>
             </DialogClose>
             <Button
               className='cursor-pointer bg-red-600 text-white hover:bg-red-700'
-              onClick={() => {
-                setIsSignOutOpen(false);
-                setIsMenuOpen(false);
-                handleSignOut();
-              }}
+              onClick={() => handleSignOut()}
+              disabled={isSigningOut}
             >
-              Sign out
+              {isSigningOut ? 'Signing out...' : 'Sign out'}
             </Button>
           </DialogFooter>
         </DialogContent>
