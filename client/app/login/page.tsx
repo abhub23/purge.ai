@@ -17,15 +17,10 @@ export default function LoginPage() {
         HostGrotesk
       )}
     >
-      <div
-        aria-hidden
-        className='pointer-events-none absolute top-1/4 left-1/2 size-80 -translate-x-1/2 rounded-full bg-emerald-500/5 blur-3xl dark:bg-emerald-400/5'
-      />
-
       <div className='relative z-10 flex flex-1 items-center justify-center px-6 py-4 sm:py-12'>
         <div className='w-full max-w-100'>
           <div className='mb-5 flex items-center justify-center gap-3 sm:mb-8'>
-            <span className='h-px w-8 bg-emerald-600 dark:bg-emerald-400' />
+            <span className='bg-border h-px w-8' />
             <span className='text-muted-foreground font-mono text-[10px] tracking-[0.2em] uppercase'>
               PurgeAI / Secure access
             </span>
