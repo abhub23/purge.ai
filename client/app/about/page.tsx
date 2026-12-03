@@ -45,7 +45,7 @@ export default function About() {
             // About PurgeAI
           </span>
 
-          <motion.h1 className='text-4xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl'>
+          <motion.h1 className='text-4xl font-semibold tracking-tight sm:text-6xl lg:text-7xl'>
             Your PR queue. <br />
             Handled by AI.
           </motion.h1>
