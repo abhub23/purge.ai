@@ -142,11 +142,7 @@ export default function Navbar() {
                   <span>Sign Out</span>
                 </Button>
               ) : (
-                <Button
-                  variant='ghost'
-                  asChild
-                  className='bg-accent text-accent-foreground dark:hover:bg-accent cursor-pointer text-base'
-                >
+                <Button variant='outline' asChild className='cursor-pointer text-base'>
                   <Link href='/login'>Sign In</Link>
                 </Button>
               )}
@@ -230,7 +226,7 @@ export default function Navbar() {
                     <Button
                       variant='ghost'
                       size='lg'
-                      className='w-full border-2 shadow-2xs'
+                      className='w-full border-2 text-base shadow-2xs'
                       onClick={() => {
                         setIsMenuOpen(false);
                         setIsSignOutOpen(true);
@@ -243,7 +239,7 @@ export default function Navbar() {
                       variant='ghost'
                       size='lg'
                       asChild
-                      className='w-full border-2 shadow-2xs'
+                      className='w-full border-2 text-base shadow-2xs'
                       onClick={() => setIsMenuOpen(false)}
                     >
                       <Link href='/login'>Sign In</Link>
