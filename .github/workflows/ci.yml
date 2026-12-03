@@ -1,7 +1,5 @@
 name: "CI"
 
-run-name: ${{ github.event.head_commit.message }} ( @${{ github.actor }} )
-
 on:
   push:
     branches: ["main", "dev"]
