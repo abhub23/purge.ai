@@ -1,6 +1,7 @@
 'use client';
 
 import { FC, useState } from 'react';
+import { PebbleButton } from '@/components/ui/pebble-button';
 
 type GooglebtnProptype = {
   onClick?: () => void | Promise<void>;
@@ -21,19 +22,19 @@ const GoogleButton: FC<GooglebtnProptype> = ({ onClick }) => {
   };
 
   return (
-    <div>
-      <button
-        type='button'
-        onClick={handleClick}
-        disabled={isRedirecting}
-        aria-busy={isRedirecting}
-        className='flex h-12 w-full cursor-pointer items-center justify-center gap-3 rounded-xl border border-border bg-white px-6 text-lg font-medium text-[rgb(65,63,63)] transition-transform duration-300 ease-in-out outline-none hover:-translate-y-px focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0 dark:border-black/25 sm:font-semibold'
-      >
+    <PebbleButton
+      type='button'
+      onClick={handleClick}
+      disabled={isRedirecting}
+      aria-busy={isRedirecting}
+      className='w-full'
+    >
+      <span className='flex size-[27px] shrink-0 items-center justify-center rounded-full bg-white'>
         <svg
           xmlns='http://www.w3.org/2000/svg'
           preserveAspectRatio='xMidYMid'
           viewBox='0 0 256 262'
-          className='h-6'
+          className='size-5'
         >
           <path
             fill='#4285F4'
@@ -52,9 +53,9 @@ const GoogleButton: FC<GooglebtnProptype> = ({ onClick }) => {
             d='M130.55 50.479c24.514 0 41.05 10.589 50.479 19.438l36.844-35.974C195.245 12.91 165.798 0 130.55 0 79.49 0 35.393 29.301 13.925 71.947l42.211 32.783c10.59-31.477 39.891-54.251 74.414-54.251'
           />
         </svg>
-        {isRedirecting ? 'Redirecting...' : 'Continue with Google'}
-      </button>
-    </div>
+      </span>
+      {isRedirecting ? 'Redirecting...' : 'Continue with Google'}
+    </PebbleButton>
   );
 };
 
