@@ -8,7 +8,7 @@ type GithubbtnProptype = {
 const GithubButton: FC<GithubbtnProptype> = ({ onClick }) => {
   return (
     <PebbleButton type='button' onClick={onClick} className='w-full'>
-      <span className='flex size-[27px] shrink-0 items-center justify-center rounded-full bg-white'>
+      <span className='flex size-6.75 shrink-0 items-center justify-center rounded-full bg-white ring-1 ring-black/5'>
         <svg
           xmlns='http://www.w3.org/2000/svg'
           width='24'

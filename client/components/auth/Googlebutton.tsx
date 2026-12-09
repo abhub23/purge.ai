@@ -29,7 +29,7 @@ const GoogleButton: FC<GooglebtnProptype> = ({ onClick }) => {
       aria-busy={isRedirecting}
       className='w-full'
     >
-      <span className='flex size-[27px] shrink-0 items-center justify-center rounded-full bg-white'>
+      <span className='flex size-6.75 shrink-0 items-center justify-center rounded-full bg-white ring-1 ring-black/5'>
         <svg
           xmlns='http://www.w3.org/2000/svg'
           preserveAspectRatio='xMidYMid'
