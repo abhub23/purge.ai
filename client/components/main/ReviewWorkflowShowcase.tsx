@@ -6,26 +6,70 @@ import {
   motion,
   MotionConfig,
 } from 'motion/react';
-import {
-  Bot,
-  Check,
-  CircleDot,
-  Code2,
-  FileCode2,
-  GitMerge,
-  GitPullRequest,
-  Layers,
-  Shield,
-  Sparkles,
-  Terminal,
-  TriangleAlert,
-  Workflow,
-  type LucideIcon,
-} from 'lucide-react';
+
+type ReviewIcon =
+  | 'brackets-curly'
+  | 'bug'
+  | 'chat-circle-dots'
+  | 'chat-circle-text'
+  | 'check-circle'
+  | 'check-square'
+  | 'chart-bar'
+  | 'clock-counter-clockwise'
+  | 'code-block'
+  | 'cursor-click'
+  | 'file-text'
+  | 'files'
+  | 'git-branch'
+  | 'git-diff'
+  | 'git-merge'
+  | 'graph'
+  | 'hammer'
+  | 'lightbulb'
+  | 'magic-wand'
+  | 'puzzle-piece'
+  | 'seal-check'
+  | 'shield-check'
+  | 'stamp'
+  | 'test-tube'
+  | 'tree-structure'
+  | 'users-three'
+  | 'warning-octagon'
+  | 'wrench';
+
+type ReviewTone =
+  | 'amber'
+  | 'blue'
+  | 'cyan'
+  | 'emerald'
+  | 'fuchsia'
+  | 'indigo'
+  | 'orange'
+  | 'pink'
+  | 'rose'
+  | 'sky'
+  | 'teal'
+  | 'violet';
 
 type ReviewTile = {
   label: string;
-  icon: LucideIcon;
+  icon: ReviewIcon;
+  tone: ReviewTone;
+};
+
+const iconTones: Record<ReviewTone, string> = {
+  amber: 'text-amber-500',
+  blue: 'text-blue-500',
+  cyan: 'text-cyan-500',
+  emerald: 'text-emerald-500',
+  fuchsia: 'text-fuchsia-500',
+  indigo: 'text-indigo-500',
+  orange: 'text-orange-500',
+  pink: 'text-pink-500',
+  rose: 'text-rose-500',
+  sky: 'text-sky-500',
+  teal: 'text-teal-500',
+  violet: 'text-violet-500',
 };
 
 type ReviewStage = {
@@ -44,14 +88,14 @@ const reviewStages: ReviewStage[] = [
     description:
       'PurgeAI reads the full diff in context and surfaces actionable bugs, security gaps, and risky edge cases.',
     tiles: [
-      { label: 'Security issues', icon: Shield },
-      { label: 'Bug detection', icon: TriangleAlert },
-      { label: 'Code quality', icon: Code2 },
-      { label: 'Risky changes', icon: CircleDot },
-      { label: 'Inline comments', icon: GitPullRequest },
-      { label: 'Severity ranking', icon: Sparkles },
-      { label: 'PR summary', icon: FileCode2 },
-      { label: 'Review history', icon: Bot },
+      { label: 'Security issues', icon: 'shield-check', tone: 'emerald' },
+      { label: 'Bug detection', icon: 'bug', tone: 'rose' },
+      { label: 'Code quality', icon: 'code-block', tone: 'sky' },
+      { label: 'Risky changes', icon: 'warning-octagon', tone: 'amber' },
+      { label: 'Inline comments', icon: 'chat-circle-text', tone: 'violet' },
+      { label: 'Severity ranking', icon: 'chart-bar', tone: 'orange' },
+      { label: 'PR summary', icon: 'file-text', tone: 'blue' },
+      { label: 'Review history', icon: 'clock-counter-clockwise', tone: 'cyan' },
     ],
   },
   {
@@ -61,14 +105,14 @@ const reviewStages: ReviewStage[] = [
     description:
       'Related files, existing patterns, and repository history help every finding make sense in your codebase.',
     tiles: [
-      { label: 'Changed files', icon: FileCode2 },
-      { label: 'Related code', icon: Code2 },
-      { label: 'Call paths', icon: Workflow },
-      { label: 'Ownership', icon: Bot },
-      { label: 'Test coverage', icon: Check },
-      { label: 'Dependencies', icon: Layers },
-      { label: 'Git history', icon: Terminal },
-      { label: 'Repository map', icon: CircleDot },
+      { label: 'Changed files', icon: 'files', tone: 'indigo' },
+      { label: 'Related code', icon: 'code-block', tone: 'sky' },
+      { label: 'Call paths', icon: 'tree-structure', tone: 'violet' },
+      { label: 'Ownership', icon: 'users-three', tone: 'fuchsia' },
+      { label: 'Test coverage', icon: 'check-square', tone: 'emerald' },
+      { label: 'Dependencies', icon: 'puzzle-piece', tone: 'orange' },
+      { label: 'Git history', icon: 'git-branch', tone: 'amber' },
+      { label: 'Repository map', icon: 'graph', tone: 'cyan' },
     ],
   },
   {
@@ -78,14 +122,14 @@ const reviewStages: ReviewStage[] = [
     description:
       'Get clear feedback with a concrete next step, including suggested changes right where the issue appears.',
     tiles: [
-      { label: 'Suggested patches', icon: Sparkles },
-      { label: 'Inline diffs', icon: FileCode2 },
-      { label: 'Safe refactors', icon: Code2 },
-      { label: 'Test updates', icon: Check },
-      { label: 'One-click apply', icon: GitPullRequest },
-      { label: 'Code suggestions', icon: Terminal },
-      { label: 'Fix validation', icon: CircleDot },
-      { label: 'Review threads', icon: Bot },
+      { label: 'Suggested patches', icon: 'magic-wand', tone: 'violet' },
+      { label: 'Inline diffs', icon: 'git-diff', tone: 'blue' },
+      { label: 'Safe refactors', icon: 'wrench', tone: 'teal' },
+      { label: 'Test updates', icon: 'test-tube', tone: 'emerald' },
+      { label: 'One-click apply', icon: 'cursor-click', tone: 'rose' },
+      { label: 'Code suggestions', icon: 'lightbulb', tone: 'amber' },
+      { label: 'Fix validation', icon: 'check-circle', tone: 'emerald' },
+      { label: 'Review threads', icon: 'chat-circle-dots', tone: 'pink' },
     ],
   },
   {
@@ -95,14 +139,14 @@ const reviewStages: ReviewStage[] = [
     description:
       'Bring review feedback and check results together so your team can move forward with confidence.',
     tiles: [
-      { label: 'Unit tests', icon: Check },
-      { label: 'Type checks', icon: Code2 },
-      { label: 'Security scan', icon: Shield },
-      { label: 'Build status', icon: Workflow },
-      { label: 'Review complete', icon: GitPullRequest },
-      { label: 'No blockers', icon: CircleDot },
-      { label: 'Auto approval', icon: Bot },
-      { label: 'Ready to merge', icon: GitMerge },
+      { label: 'Unit tests', icon: 'test-tube', tone: 'emerald' },
+      { label: 'Type checks', icon: 'brackets-curly', tone: 'blue' },
+      { label: 'Security scan', icon: 'shield-check', tone: 'rose' },
+      { label: 'Build status', icon: 'hammer', tone: 'orange' },
+      { label: 'Review complete', icon: 'seal-check', tone: 'teal' },
+      { label: 'No blockers', icon: 'check-circle', tone: 'emerald' },
+      { label: 'Auto approval', icon: 'stamp', tone: 'violet' },
+      { label: 'Ready to merge', icon: 'git-merge', tone: 'indigo' },
     ],
   },
 ];
@@ -213,18 +257,26 @@ export default function ReviewWorkflowShowcase() {
 
                 <div className='grid grid-cols-2 gap-2 sm:grid-cols-4'>
                   {currentStage.tiles.map((tile, index) => {
-                    const Icon = tile.icon;
+                    const tone = iconTones[tile.tone];
 
                     return (
                       <motion.div
                         key={tile.label}
-                        className='border-border/70 bg-background/60 flex min-h-14 items-center justify-center gap-1.5 rounded-lg border px-1.5 py-2 text-center transition-colors hover:bg-muted/50 sm:min-h-18 sm:flex-col sm:gap-1'
+                        className='border-border/70 bg-background/60 flex min-h-14 items-center justify-center gap-2 rounded-xl border px-2.5 py-1.5 text-center sm:min-h-16 sm:flex-col sm:gap-1.5'
                         initial={{ opacity: 0, y: 6 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: index * 0.025, duration: 0.18 }}
                       >
-                        <Icon aria-hidden='true' className='text-foreground/80 size-4 shrink-0' />
-                        <span className='text-muted-foreground text-[10px] sm:text-[11px]'>
+                        <span className='grid size-7 shrink-0 place-items-center'>
+                          <svg
+                            aria-hidden='true'
+                            className={`size-4.5 ${tone}`}
+                            viewBox='0 0 256 256'
+                          >
+                            <use href={`/review-workflow-icons.svg#${tile.icon}`} />
+                          </svg>
+                        </span>
+                        <span className='text-muted-foreground text-[10px] leading-tight sm:text-[11px]'>
                           {tile.label}
                         </span>
                       </motion.div>
