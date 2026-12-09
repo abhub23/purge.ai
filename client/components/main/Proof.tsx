@@ -5,6 +5,7 @@ import { useEffect, useRef } from 'react';
 import { motion, useInView, useMotionValue, useSpring, useTransform } from 'motion/react';
 import { ArrowRight, Check, Minus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { PebbleButton } from '@/components/ui/pebble-button';
 import { useSession } from '@/hooks/useSession';
 
 const stats = [
@@ -219,16 +220,16 @@ export const Proof = () => {
               without you.
             </p>
             <div className='flex flex-wrap items-center justify-center gap-3'>
-              <Button
-                size='lg'
+              <PebbleButton
                 asChild
-                className='group/cta rounded-4xl bg-emerald-700 text-white hover:bg-emerald-800 has-[>svg]:px-6 dark:hover:bg-emerald-800'
+                variant='emerald'
+                className='group/cta h-10 min-h-0 rounded-4xl px-6 text-sm has-[>svg]:px-6'
               >
                 <Link href={destination} className='inline-flex items-center gap-2'>
                   Try on your next PR
                   <ArrowRight className='size-4 transition-transform duration-300 group-hover/cta:translate-x-0.5' />
                 </Link>
-              </Button>
+              </PebbleButton>
               <Button size='lg' variant='outline' asChild className='rounded-4xl'>
                 <Link href='/pricing'>View pricing</Link>
               </Button>

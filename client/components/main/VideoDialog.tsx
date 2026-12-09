@@ -37,7 +37,7 @@ const VideoDialog = ({ trigger }: VideoDialogProps) => {
           <Button
             variant='outline'
             size='lg'
-            className='h-12 w-full cursor-pointer px-8 text-base sm:h-10 sm:w-auto sm:max-w-none sm:px-6 sm:text-sm lg:h-12 lg:px-6 lg:text-lg'
+            className='h-12 w-full cursor-pointer rounded-full px-8 text-base sm:h-10 sm:w-auto sm:max-w-none sm:px-6 sm:text-sm lg:h-12 lg:px-6 lg:text-lg'
           >
             <Play className='size-5 fill-current sm:size-4' />
             Watch Demo

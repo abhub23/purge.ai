@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import { PebbleButton } from '@/components/ui/pebble-button';
 import {
   Dialog,
   DialogClose,
@@ -142,17 +143,14 @@ export default function Navbar() {
                   <span>Sign Out</span>
                 </Button>
               ) : (
-                <Button variant='outline' asChild className='cursor-pointer text-base'>
+                <Button variant='outline' asChild className='cursor-pointer rounded-full text-base'>
                   <Link href='/login'>Sign In</Link>
                 </Button>
               )}
 
-              <Button
-                asChild
-                className='bg-emerald-700 text-base text-white hover:bg-emerald-800 dark:hover:bg-emerald-800'
-              >
+              <PebbleButton asChild variant='emerald' className='h-9 min-h-0 px-4 py-0 text-base'>
                 <Link href={isSignedIn ? '/chat' : '/login'}>Get Started</Link>
-              </Button>
+              </PebbleButton>
             </div>
             {/* Theme toggle */}
             <ToggleTheme />
@@ -239,7 +237,7 @@ export default function Navbar() {
                       variant='ghost'
                       size='lg'
                       asChild
-                      className='w-full border-2 text-base shadow-2xs'
+                      className='w-full rounded-full border-2 text-base shadow-2xs'
                       onClick={() => setIsMenuOpen(false)}
                     >
                       <Link href='/login'>Sign In</Link>
@@ -247,13 +245,13 @@ export default function Navbar() {
                   )}
                 </div>
 
-                <Button
-                  size='lg'
-                  className='w-full bg-emerald-700 text-base text-white hover:bg-emerald-800'
+                <PebbleButton
                   asChild
+                  variant='emerald'
+                  className='h-10 min-h-0 w-full py-0 text-base'
                 >
                   <Link href={isSignedIn ? '/chat' : '/login'}>Get Started</Link>
-                </Button>
+                </PebbleButton>
               </div>
             </nav>
           </div>

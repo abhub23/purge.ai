@@ -1,6 +1,6 @@
 'use client';
 
-import { Button } from '@/components/ui/button';
+import { PebbleButton } from '@/components/ui/pebble-button';
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import VideoDialog from './VideoDialog';
@@ -30,16 +30,16 @@ export default function Hero() {
         </p>
       </div>
       <div className='animate-fade-up relative mt-2 flex w-full max-w-75 flex-col items-center gap-4 [animation-delay:360ms] motion-reduce:animate-none sm:w-auto sm:max-w-none sm:flex-row'>
-        <Button
-          size='lg'
-          className='group/cta h-12 w-full bg-emerald-700 px-8 text-base text-white hover:bg-emerald-800 sm:h-10 sm:w-auto sm:px-6 sm:text-sm lg:h-12 lg:px-6 lg:text-lg dark:bg-emerald-700 dark:text-white dark:hover:bg-emerald-800'
+        <PebbleButton
           asChild
+          variant='emerald'
+          className='group/cta h-12 w-full min-h-0 gap-2 px-8 text-base sm:h-10 sm:w-auto sm:px-6 sm:text-sm lg:h-12 lg:px-6 lg:text-lg'
         >
           <Link href={destination} className='inline-flex items-center gap-2'>
             Start Free
             <ArrowRight className='size-5 transition-transform duration-300 group-hover/cta:translate-x-0.5 sm:size-4 lg:size-5' />
           </Link>
-        </Button>
+        </PebbleButton>
         <VideoDialog />
       </div>
     </section>
