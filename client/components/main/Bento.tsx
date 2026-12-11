@@ -236,22 +236,16 @@ export const Bento = () => {
       className='relative -mt-30 scroll-mt-24 py-20 md:py-24'
     >
       <div className='mx-auto max-w-300 px-4 sm:px-6 lg:px-6 xl:px-0'>
-        <div className='mt-12 grid gap-4 lg:mt-18 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-end lg:gap-12'>
-          <div>
-            <p className='text-muted-foreground font-mono text-[10px] tracking-[0.22em] uppercase'>
-              <span className='text-foreground/30'>//</span> The review pipeline
-            </p>
-            <h2
-              id='features-heading'
-              className='mt-5 text-3xl leading-[1.05] font-semibold tracking-tight text-balance sm:text-4xl lg:text-5xl'
-            >
-              From diff to done.
-            </h2>
-          </div>
-          <p className='text-muted-foreground max-w-md text-sm leading-relaxed lg:pb-2'>
-            Four steps, one pass. PurgeAI reads the diff, explains the risk, writes the fix, and
-            lands the merge when it&apos;s safe.
+        <div className='mt-12 lg:mt-18'>
+          <p className='text-muted-foreground font-mono text-[10px] tracking-[0.22em] uppercase'>
+            <span className='text-foreground/30'>//</span> The review pipeline
           </p>
+          <h2
+            id='features-heading'
+            className='mt-5 text-3xl leading-[1.05] font-semibold tracking-tight text-balance sm:text-4xl lg:text-5xl'
+          >
+            From diff to done.
+          </h2>
         </div>
 
         <div className='mt-10 grid gap-4 md:grid-cols-2 lg:mt-12 lg:grid-cols-12 lg:gap-5'>
