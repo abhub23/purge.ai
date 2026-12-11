@@ -101,6 +101,29 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+@keyframes orbit {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+
+.orbit-dot {
+  offset-rotate: 0deg;
+  animation-name: orbit;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: offset-distance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-dot {
+    animation-play-state: paused;
+  }
+}
+
 :root {
   --radius: 0.625rem;
   --page-background: #faf9f5;

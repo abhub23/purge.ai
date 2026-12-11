@@ -1,416 +1,228 @@
-import Image from 'next/image';
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Check,
-  ChevronRight,
-  CircleSlash2,
-  FileCode2,
-  GitMerge,
-  GitPullRequest,
-  Sparkles,
-  TriangleAlert,
-} from 'lucide-react';
+import { Check, GitMerge } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { cn } from 'cn';
 
 const findings = [
-  {
-    severity: 'high',
-    label: 'High',
-    title: 'Ownership check missing before delete',
-    file: 'src/api/workspace.ts:121',
-  },
-  {
-    severity: 'medium',
-    label: 'Med',
-    title: 'Only the active session is revoked',
-    file: 'src/lib/auth/session.ts:42',
-  },
-  {
-    severity: 'low',
-    label: 'Low',
-    title: 'Retry loop can hammer the avatar CDN',
-    file: 'src/ui/avatar.tsx:27',
-  },
+  { label: 'Blocking', count: 1, dot: 'bg-rose-500', bar: 'bg-rose-500/75' },
+  { label: 'Worth fixing', count: 1, dot: 'bg-amber-500', bar: 'bg-amber-500/75' },
+  { label: 'Nits', count: 1, dot: 'bg-sky-500', bar: 'bg-sky-500/75' },
 ] as const;
 
-const severityStyles = {
-  high: { dot: 'bg-rose-500', text: 'text-rose-600 dark:text-rose-400' },
-  medium: { dot: 'bg-amber-500', text: 'text-amber-600 dark:text-amber-400' },
-  low: { dot: 'bg-sky-500', text: 'text-sky-600 dark:text-sky-400' },
-} as const;
+const mergeChecks = ['Unit tests', 'Type check', 'Security scan', 'Preview build'];
 
-const checks = [
-  { label: 'Unit tests', time: '1m 42s' },
-  { label: 'Type check', time: '28s' },
-  { label: 'Security scan', time: '31s' },
-  { label: 'Preview build', time: '44s' },
-];
-
-const panelClass =
-  'overflow-hidden rounded-xl border border-border/80 bg-muted/25 shadow-xs dark:bg-background/55';
-const panelBarClass =
-  'flex items-center gap-2 border-b border-border/70 bg-muted/40 px-3 py-2 dark:bg-foreground/[0.04]';
+const reasoningSignals = [
+  { label: 'Lines in context', value: '142', dot: 'bg-rose-500' },
+  { label: 'Call sites traced', value: '9', dot: 'bg-amber-500' },
+  { label: 'Related tests matched', value: '4', dot: 'bg-sky-500' },
+] as const;
 
 type BentoCardProps = {
   className?: string;
   children: ReactNode;
 };
 
-const BentoCard = ({ className, children }: BentoCardProps) => {
-  return (
-    <div className={className}>
-      <div
-        className='group border-border/80 bg-card hover:border-foreground/20 relative flex h-full flex-col overflow-hidden rounded-2xl border p-5 shadow-xs transition-colors duration-300 sm:p-6'
-      >
-        <div className='relative flex min-h-0 flex-1 flex-col'>{children}</div>
-      </div>
-    </div>
-  );
-};
-
-const StepLabel = ({ step, label }: { step: string; label: string }) => (
-  <div className='flex items-center gap-2.5 font-mono text-[9px] font-medium uppercase'>
-    <span className='border-border/80 bg-muted/30 text-foreground/60 inline-flex h-4.5 min-w-4.5 items-center justify-center rounded-[5px] border px-1 text-[9px] leading-none tracking-[0.08em]'>
-      {step}
-    </span>
-    <span className='text-muted-foreground tracking-[0.2em]'>{label}</span>
-  </div>
-);
-
-const CodeLine = ({
-  number,
-  tone = 'context',
-  children,
-}: {
-  number: number;
-  tone?: 'context' | 'add' | 'remove' | 'flag';
-  children: ReactNode;
-}) => (
-  <div
+const BentoCard = ({ className, children }: BentoCardProps) => (
+  <article
     className={cn(
-      'relative flex items-start gap-2 px-2.5 font-mono text-[9px] leading-normal sm:text-[10px]',
-      tone === 'add' && 'bg-emerald-500/[0.07]',
-      tone === 'remove' && 'bg-rose-500/6',
-      tone === 'flag' &&
-        'bg-amber-500/9 before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:bg-amber-500'
+      'border-border/70 bg-card relative flex min-h-[17rem] flex-col overflow-hidden rounded-2xl border p-6 shadow-xs sm:p-7',
+      className
     )}
   >
-    <span className='text-muted-foreground/40 w-4 shrink-0 text-right tabular-nums select-none'>
-      {number}
-    </span>
-    <span
-      className={cn(
-        'w-2.5 shrink-0 text-center select-none',
-        tone === 'add' && 'text-emerald-600 dark:text-emerald-400',
-        tone === 'remove' && 'text-rose-600 dark:text-rose-400',
-        tone === 'flag' && 'text-amber-600 dark:text-amber-400',
-        tone === 'context' && 'text-transparent'
-      )}
-    >
-      {tone === 'add' ? '+' : tone === 'remove' ? '−' : '·'}
-    </span>
-    <code
-      className={cn(
-        'min-w-0 flex-1 truncate',
-        tone === 'context' ? 'text-muted-foreground' : 'text-foreground/80'
-      )}
-    >
-      {children}
-    </code>
+    <div className='relative flex min-h-0 flex-1 flex-col'>{children}</div>
+  </article>
+);
+
+const StepHeader = ({ label }: { label: string }) => (
+  <span className='text-muted-foreground font-mono text-[10px] tracking-[0.2em] uppercase'>
+    {label}
+  </span>
+);
+
+const StepTitle = ({ children }: { children: ReactNode }) => (
+  <h3 className='mt-7 text-2xl leading-tight font-semibold tracking-tight'>{children}</h3>
+);
+
+const StepCopy = ({ children }: { children: ReactNode }) => (
+  <p className='text-muted-foreground mt-2.5 max-w-md text-sm leading-relaxed'>{children}</p>
+);
+
+const ReasoningTrace = () => (
+  <div className='mt-6'>
+    <p className='text-muted-foreground/60 font-mono text-[10px] tracking-[0.18em] uppercase'>
+      Reasoning trace
+    </p>
+    <ul className='mt-2'>
+      {reasoningSignals.map((signal) => (
+        <li
+          key={signal.label}
+          className='border-border/60 flex items-center justify-between gap-4 border-b py-2.5 last:border-0'
+        >
+          <span className='text-foreground/75 flex items-center gap-2 text-[12.5px]'>
+            <span className={cn('size-1.5 rounded-full', signal.dot)} aria-hidden='true' />
+            {signal.label}
+          </span>
+          <span className='text-muted-foreground/60 font-mono text-[10px] tracking-[0.12em] tabular-nums'>
+            {signal.value}
+          </span>
+        </li>
+      ))}
+    </ul>
   </div>
 );
 
-const ReviewPanel = () => (
-  <div aria-hidden='true' className={cn(panelClass, 'flex min-h-0 flex-1 flex-col')}>
-    {/* Pull request header */}
-    <div className={cn(panelBarClass, 'justify-between py-2.5')}>
-      <div className='flex min-w-0 items-center gap-2'>
-        <GitPullRequest className='text-muted-foreground size-3.5 shrink-0' />
-        <span className='truncate text-[11px] font-medium'>feat: workspace permissions</span>
-        <span className='text-muted-foreground shrink-0 font-mono text-[9px]'>#482</span>
-      </div>
-      <span className='border-border/70 bg-background/60 text-muted-foreground shrink-0 rounded-full border px-1.5 py-0.5 font-mono text-[8px]'>
-        +248 −36
+const ReviewSignal = () => (
+  <div>
+    <div className='flex items-center justify-between gap-4'>
+      <span className='text-muted-foreground/60 font-mono text-[10px] tracking-[0.18em] uppercase'>
+        Before merge
       </span>
+      <span className='text-[12.5px] font-medium'>3 findings</span>
     </div>
-
-    {/* Tabs */}
-    <div className='border-border/60 text-muted-foreground/70 flex items-center gap-3 overflow-hidden border-b px-3.5 font-mono text-[8px] tracking-widest uppercase'>
-      <span className='border-foreground text-foreground -mb-px border-b py-2'>Conversation</span>
-      <span className='shrink-0'>
-        Commits <span className='text-foreground/50'>4</span>
-      </span>
-      <span className='shrink-0'>
-        Checks <span className='text-foreground/50'>4</span>
-      </span>
-      <span className='shrink-0'>
-        Files <span className='text-foreground/50'>12</span>
-      </span>
+    <div className='mt-3 flex h-1.5 gap-1'>
+      {findings.map((finding) => (
+        <span
+          key={finding.label}
+          className={cn('flex-1 rounded-full', finding.bar)}
+          aria-hidden='true'
+        />
+      ))}
     </div>
+    <div className='mt-4 flex flex-wrap items-center gap-x-5 gap-y-2'>
+      {findings.map((finding) => (
+        <span
+          key={finding.label}
+          className='text-muted-foreground flex items-center gap-1.5 text-[11.5px]'
+        >
+          <span className={cn('size-1.5 rounded-full', finding.dot)} aria-hidden='true' />
+          {finding.label}
+          <span className='text-muted-foreground/50 font-mono text-[10px]'>{finding.count}</span>
+        </span>
+      ))}
+    </div>
+  </div>
+);
 
-    {/* Review */}
-    <div className='flex min-h-0 flex-1 flex-col justify-between p-3.5'>
-      <div>
-        <div className='flex items-center gap-2'>
-          <Image
-            src='/purgeailogo.webp'
-            alt=''
-            width={16}
-            height={16}
-            className='ring-border/80 size-4 rounded-full ring-1'
+const orbitRings = [
+  { rx: 46, ry: 39, count: 6, duration: 60, phase: 0.04 },
+  { rx: 32, ry: 26, count: 4, duration: 40, phase: 0.18 },
+  { rx: 18, ry: 14, count: 2, duration: 26, phase: 0.32 },
+] as const;
+
+const accentByDot: Record<number, string> = {
+  1: 'bg-rose-500',
+  7: 'bg-amber-500',
+  10: 'bg-sky-500',
+};
+
+const orbitDots = orbitRings.flatMap((ring) =>
+  Array.from({ length: ring.count }, (_, index) => ({
+    rx: ring.rx,
+    ry: ring.ry,
+    duration: ring.duration,
+    delay: -((index / ring.count + ring.phase) * ring.duration),
+  }))
+);
+
+const contextLegend = [
+  { label: 'callers', dot: 'bg-rose-500' },
+  { label: 'history', dot: 'bg-amber-500' },
+  { label: 'tests', dot: 'bg-sky-500' },
+] as const;
+
+const ContextMap = () => (
+  <div>
+    <div aria-hidden='true' className='relative mx-auto h-56 w-full max-w-xl'>
+      <div className='border-foreground/15 absolute top-1/2 left-1/2 h-[78%] w-[92%] -translate-x-1/2 -translate-y-1/2 rounded-[50%] border border-dashed' />
+      <div className='border-foreground/20 absolute top-1/2 left-1/2 h-[52%] w-[64%] -translate-x-1/2 -translate-y-1/2 rounded-[50%] border' />
+      <div className='border-foreground/25 absolute top-1/2 left-1/2 h-[28%] w-[36%] -translate-x-1/2 -translate-y-1/2 rounded-[50%] border' />
+
+      {orbitDots.map((dot, index) => {
+        const accent = accentByDot[index] ?? null;
+
+        return (
+          <span
+            key={index}
+            className={cn(
+              'orbit-dot absolute top-0 left-0 rounded-full',
+              accent ?? 'bg-foreground/40',
+              accent ? 'size-2' : 'size-1.5'
+            )}
+            style={{
+              offsetPath: `ellipse(${dot.rx}% ${dot.ry}% at 50% 50%)`,
+              animationDuration: `${dot.duration}s`,
+              animationDelay: `${dot.delay}s`,
+            }}
           />
-          <span className='text-[10px] font-medium'>PurgeAI</span>
-          <span className='text-muted-foreground font-mono text-[8px]'>reviewed 12 files</span>
-          <span className='text-muted-foreground/60 ml-auto font-mono text-[8px]'>2m ago</span>
-        </div>
+        );
+      })}
 
-        <div className='border-border/60 bg-background/50 dark:bg-foreground/2 mt-2.5 rounded-lg border px-2.5 py-2'>
-          <div className='flex items-center gap-1.5'>
-            <Sparkles className='text-muted-foreground/50 size-2.5' />
-            <span className='text-muted-foreground/60 font-mono text-[7px] tracking-[0.14em] uppercase'>
-              Review summary
-            </span>
-          </div>
-          <p className='text-muted-foreground mt-1 text-[10px] leading-relaxed'>
-            The role model is sound, but the delete path still trusts the client. I left three
-            comments.
-          </p>
-        </div>
+      <span className='bg-foreground absolute top-1/2 left-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full' />
+      <span className='border-foreground/25 absolute top-1/2 left-1/2 size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border' />
 
-        <div className='mt-3 flex items-center justify-between gap-3'>
-          <span className='text-[10px] font-medium'>3 findings before merge</span>
-          <span className='shrink-0 rounded-full bg-rose-500/10 px-1.5 py-0.5 font-mono text-[7px] tracking-widest text-rose-600 uppercase dark:text-rose-400'>
-            Changes requested
-          </span>
-        </div>
-
-        <div className='mt-2 space-y-1.5'>
-          {findings.map((finding) => {
-            const style = severityStyles[finding.severity];
-
-            return (
-              <div
-                key={finding.title}
-                className='border-border/50 bg-background/40 dark:bg-foreground/2 flex items-center gap-2.5 rounded-lg border px-2.5 py-2'
-              >
-                <span className={cn('size-1.5 shrink-0 rounded-full', style.dot)} />
-                <div className='min-w-0 flex-1'>
-                  <p className='truncate text-[10.5px] font-medium'>{finding.title}</p>
-                  <p className='text-muted-foreground mt-0.5 truncate font-mono text-[8px]'>
-                    {finding.file}
-                  </p>
-                </div>
-                <span
-                  className={cn(
-                    'shrink-0 font-mono text-[7px] tracking-[0.12em] uppercase',
-                    style.text
-                  )}
-                >
-                  {finding.label}
-                </span>
-                <ChevronRight className='text-muted-foreground/30 size-3 shrink-0' />
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
-      <div className='border-border/50 bg-background/40 dark:bg-foreground/2 mt-3 rounded-lg border px-2.5 py-2'>
-        <div className='flex items-center justify-between'>
-          <span className='text-muted-foreground/60 font-mono text-[7px] tracking-[0.14em] uppercase'>
-            Files reviewed
-          </span>
-          <span className='text-muted-foreground/60 font-mono text-[8px]'>12</span>
-        </div>
-        <div className='mt-1.5 flex flex-wrap items-center gap-1'>
-          {['workspace.ts', 'session.ts', 'avatar.tsx'].map((file) => (
-            <span
-              key={file}
-              className='border-border/60 bg-muted/40 text-muted-foreground rounded border px-1.5 py-0.5 font-mono text-[8px]'
-            >
-              {file}
-            </span>
-          ))}
-          <span className='text-muted-foreground/50 px-0.5 font-mono text-[8px]'>+9 more</span>
-        </div>
-        <div className='border-border/50 text-muted-foreground/60 mt-2 flex items-center justify-between border-t pt-1.5 font-mono text-[7.5px]'>
-          <span>4 commits</span>
-          <span>3 findings</span>
-          <span>38s</span>
-        </div>
-      </div>
+      <span className='absolute top-1/2 left-[54%] flex -translate-y-1/2 items-center gap-1.5'>
+        <span className='bg-border/80 h-px w-2' />
+        <span className='text-muted-foreground/50 font-mono text-[9px] tracking-[0.16em] uppercase'>
+          diff
+        </span>
+      </span>
     </div>
 
-    {/* Checks */}
-    <div className='border-border/60 text-muted-foreground flex items-center gap-3 overflow-hidden border-t px-3.5 py-2 font-mono text-[8px]'>
-      {['tests', 'types', 'security', 'preview'].map((check) => (
-        <span key={check} className='inline-flex shrink-0 items-center gap-1'>
-          <Check className='size-2.5 text-emerald-500' />
-          {check}
-        </span>
+    <div className='mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2'>
+      <span className='text-muted-foreground/60 font-mono text-[10px] tracking-[0.16em] uppercase'>
+        12 files read
+      </span>
+      <div className='text-muted-foreground/70 flex items-center gap-3 font-mono text-[9px] tracking-[0.12em] uppercase'>
+        {contextLegend.map((item) => (
+          <span key={item.label} className='flex items-center gap-1.5'>
+            <span className={cn('size-1.5 rounded-full', item.dot)} />
+            {item.label}
+          </span>
+        ))}
+      </div>
+    </div>
+  </div>
+);
+
+const CommentQuote = () => (
+  <figure className='border-amber-500/50 border-l-2 pl-4'>
+    <blockquote className='text-foreground/80 text-[13px] leading-relaxed'>
+      &ldquo;This signs out one device. The other sessions stay valid — revoke them too.&rdquo;
+    </blockquote>
+    <figcaption className='text-muted-foreground mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10px] tracking-[0.12em] uppercase'>
+      <span className='flex items-center gap-1.5 text-amber-600 dark:text-amber-400'>
+        <Check className='size-3' strokeWidth={2.5} />
+        Fix included
+      </span>
+      <span className='text-border' aria-hidden='true'>
+        |
+      </span>
+      <span className='flex items-center gap-1.5'>
+        <span className='size-1.5 rounded-full bg-rose-500' aria-hidden='true' />
+        Line 42
+      </span>
+    </figcaption>
+  </figure>
+);
+
+const MergeChecklist = () => (
+  <div>
+    <ul className='grid grid-cols-2 gap-x-6 gap-y-2.5'>
+      {mergeChecks.map((check) => (
+        <li key={check} className='flex items-center gap-2 text-[12.5px]'>
+          <span className='bg-foreground/[0.06] text-foreground/70 flex size-4 shrink-0 items-center justify-center rounded-full'>
+            <Check className='size-2.5' strokeWidth={2.5} />
+          </span>
+          <span className='text-foreground/80 truncate'>{check}</span>
+        </li>
       ))}
-      <span className='text-muted-foreground/60 ml-auto shrink-0'>4/4</span>
-    </div>
-
-    {/* Merge state */}
-    <div className='border-border/60 bg-muted/20 flex items-center justify-between gap-2 border-t px-3.5 py-2.5'>
-      <span className='text-muted-foreground flex items-center gap-1.5 font-mono text-[8px]'>
-        <CircleSlash2 className='size-3 text-rose-500' />
-        merge blocked · 1 high finding
+    </ul>
+    <div className='border-border/60 mt-4 flex items-center justify-between gap-4 border-t pt-3'>
+      <span className='text-muted-foreground/60 font-mono text-[10px] tracking-[0.16em] uppercase'>
+        4 / 4 passed
       </span>
-      <span className='flex shrink-0 items-center gap-1 text-[9px] font-medium'>
-        View review <ArrowUpRight className='size-3' />
-      </span>
-    </div>
-  </div>
-);
-
-const DiffPreview = () => (
-  <div aria-hidden='true'>
-    <div className={panelClass}>
-      <div className={cn(panelBarClass, 'py-2')}>
-        <FileCode2 className='text-muted-foreground size-3 shrink-0' />
-        <span className='text-muted-foreground truncate font-mono text-[8.5px]'>
-          src/api/workspace.ts
-        </span>
-        <span className='ml-auto shrink-0 font-mono text-[8px] text-emerald-600 dark:text-emerald-400'>
-          +18
-        </span>
-        <span className='shrink-0 font-mono text-[8px] text-rose-500'>−6</span>
-      </div>
-      <div className='py-1.5'>
-        <CodeLine number={117} tone='remove'>
-          export async function remove(id: string) {'{'}
-        </CodeLine>
-        <CodeLine number={117} tone='add'>
-          export async function remove(id, userId: string) {'{'}
-        </CodeLine>
-        <CodeLine number={118} tone='add'>
-          const ws = await db.workspace.findUnique({'{'} where: {'{'} id {'}'} {'}'});
-        </CodeLine>
-        <CodeLine number={121} tone='flag'>
-          await db.workspace.delete({'{'} where: {'{'} id {'}'} {'}'});
-        </CodeLine>
-      </div>
-    </div>
-
-    <div className='mt-2 flex items-start gap-2 rounded-lg border border-amber-500/20 bg-amber-500/6 px-2.5 py-2'>
-      <TriangleAlert className='mt-0.5 size-3 shrink-0 text-amber-600 dark:text-amber-400' />
-      <div className='min-w-0'>
-        <p className='text-foreground/90 text-[9.5px] leading-snug'>
-          <span className='font-mono text-amber-700 dark:text-amber-400'>ws</span> is fetched, but
-          never checked against <span className='font-mono'>userId</span>.
-        </p>
-        <p className='text-muted-foreground mt-0.5 font-mono text-[8px]'>
-          src/api/workspace.ts:121 · high confidence
-        </p>
-      </div>
-    </div>
-  </div>
-);
-
-const CommentPreview = () => (
-  <div aria-hidden='true' className={panelClass}>
-    <div className={cn(panelBarClass, 'justify-between py-2')}>
-      <div className='flex min-w-0 items-center gap-2'>
-        <FileCode2 className='text-muted-foreground size-3 shrink-0' />
-        <span className='text-muted-foreground truncate font-mono text-[8.5px]'>
-          src/lib/auth/session.ts
-        </span>
-      </div>
-      <span className='text-muted-foreground shrink-0 font-mono text-[8px]'>line 42</span>
-    </div>
-
-    <div className='py-1.5'>
-      <CodeLine number={41}>const session = await getSession(req);</CodeLine>
-      <CodeLine number={42} tone='flag'>
-        await db.session.delete({'{'} where: {'{'} id: session.id {'}'} {'}'});
-      </CodeLine>
-    </div>
-
-    <div className='border-border/60 bg-background/40 dark:bg-foreground/2 border-t p-2.5'>
-      <div className='flex items-center gap-1.5'>
-        <Image
-          src='/purgeailogo.webp'
-          alt=''
-          width={15}
-          height={15}
-          className='ring-border/80 size-3.75 rounded-full ring-1'
-        />
-        <span className='text-[9.5px] font-medium'>PurgeAI</span>
-        <span className='text-muted-foreground font-mono text-[8px]'>on line 42</span>
-        <span className='ml-auto shrink-0 font-mono text-[7px] tracking-widest text-rose-600 uppercase dark:text-rose-400'>
-          High
-        </span>
-      </div>
-      <p className='text-muted-foreground mt-1.5 text-[9.5px] leading-relaxed'>
-        This signs out this device only. Other sessions stay valid — revoke them or rotate the
-        token.
-      </p>
-      <div className='mt-1.5 flex items-center gap-1 rounded-md border border-emerald-500/25 bg-emerald-500/6 px-1.5 py-1 font-mono text-[8px]'>
-        <span className='shrink-0 text-emerald-600 dark:text-emerald-400'>+</span>
-        <span className='text-foreground/80 truncate'>
-          await db.session.deleteMany({'{'} where: {'{'} userId: session.userId {'}'} {'}'})
-        </span>
-      </div>
-      <div className='mt-2 flex items-center gap-1.5'>
-        <span className='bg-foreground text-background inline-flex h-6 items-center rounded-md px-2 text-[8px] font-medium'>
-          Apply suggestion
-        </span>
-        <span className='border-border/70 text-muted-foreground inline-flex h-6 items-center rounded-md border px-2 text-[8px]'>
-          Reply
-        </span>
-      </div>
-    </div>
-  </div>
-);
-
-const MergePanel = () => (
-  <div aria-hidden='true' className={panelClass}>
-    <div className={cn(panelBarClass, 'flex-wrap justify-between py-2 lg:px-5 lg:py-3')}>
-      <div className='flex min-w-0 items-center gap-1.5 lg:gap-2.5'>
-        <GitMerge className='text-muted-foreground size-3 shrink-0 lg:size-4' />
-        <span className='text-muted-foreground truncate font-mono text-[8.5px] lg:text-[11px]'>
-          feat/rbac-permissions
-        </span>
-        <ArrowRight className='text-muted-foreground/40 size-2.5 shrink-0 lg:size-3.5' />
-        <span className='text-foreground shrink-0 font-mono text-[8.5px] lg:text-[11px]'>main</span>
-      </div>
-      <span className='inline-flex shrink-0 items-center gap-1 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-1.5 py-0.5 font-mono text-[7.5px] tracking-widest text-emerald-700 uppercase lg:px-2.5 lg:py-1 lg:text-[9px] dark:text-emerald-300'>
-        <Check className='size-2 lg:size-3' />
-        Merged
-      </span>
-    </div>
-
-    <div className='grid grid-cols-2 gap-x-5 gap-y-2 px-3 py-2.5 lg:gap-x-8 lg:gap-y-4 lg:px-5 lg:py-5'>
-      {checks.map((check) => (
-        <div key={check.label} className='flex items-center gap-1.5 text-[9px] lg:text-[11.5px]'>
-          <Check className='size-2.5 shrink-0 text-emerald-500 lg:size-3.5' />
-          <span className='text-muted-foreground truncate'>{check.label}</span>
-          <span className='text-muted-foreground/50 ml-auto shrink-0 font-mono text-[8px] lg:text-[9.5px]'>
-            {check.time}
-          </span>
-        </div>
-      ))}
-    </div>
-
-    <div className='border-border/60 flex items-center justify-between gap-2 border-t bg-emerald-500/4 px-3 py-2 lg:px-5 lg:py-3.5'>
-      <div className='flex min-w-0 items-center gap-1.5 lg:gap-2.5'>
-        <Image
-          src='/purgeailogo.webp'
-          alt=''
-          width={15}
-          height={15}
-          className='ring-border/80 size-3.75 rounded-full ring-1 lg:size-5'
-        />
-        <span className='text-muted-foreground truncate text-[9px] lg:text-[11.5px]'>
-          Approved by <span className='text-foreground'>PurgeAI</span>
-        </span>
-      </div>
-      <span className='text-muted-foreground shrink-0 font-mono text-[8px] lg:text-[9.5px]'>
-        4/4 · just now
+      <span className='text-foreground/70 flex items-center gap-1.5 font-mono text-[10px] tracking-[0.16em] uppercase'>
+        <GitMerge className='size-3' strokeWidth={1.75} />
+        Ready to merge
       </span>
     </div>
   </div>
@@ -424,8 +236,8 @@ export const Bento = () => {
       className='relative -mt-30 scroll-mt-24 py-20 md:py-24'
     >
       <div className='mx-auto max-w-300 px-4 sm:px-6 lg:px-6 xl:px-0'>
-        <div className='mt-12 grid gap-6 lg:mt-18 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:items-start lg:gap-12'>
-          <div className='translate-x-4'>
+        <div className='mt-12 grid gap-4 lg:mt-18 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-end lg:gap-12'>
+          <div>
             <p className='text-muted-foreground font-mono text-[10px] tracking-[0.22em] uppercase'>
               <span className='text-foreground/30'>//</span> The review pipeline
             </p>
@@ -436,65 +248,55 @@ export const Bento = () => {
               From diff to done.
             </h2>
           </div>
+          <p className='text-muted-foreground max-w-md text-sm leading-relaxed lg:pb-2'>
+            Four steps, one pass. PurgeAI reads the diff, explains the risk, writes the fix, and
+            lands the merge when it&apos;s safe.
+          </p>
         </div>
 
-        <div className='mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:mt-8 lg:grid-cols-12 lg:grid-rows-[21.5rem_21.5rem_18rem] lg:gap-5'>
-          <BentoCard className='md:col-span-2 lg:col-span-7 lg:row-span-2'>
-            <StepLabel step='01' label='Review' />
-            <h3 className='mt-4 text-2xl leading-tight font-semibold tracking-tight lg:text-3xl'>
-              Not a summary. A review.
-            </h3>
-            <p className='text-muted-foreground mt-2 max-w-lg text-sm leading-relaxed lg:text-[15px]'>
-              It reads every changed file in context, then flags what would actually block the
+        <div className='mt-10 grid gap-4 md:grid-cols-2 lg:mt-12 lg:grid-cols-12 lg:gap-5'>
+          <BentoCard className='md:col-span-2 lg:col-span-7'>
+            <StepHeader label='Review' />
+            <StepTitle>Not a summary. A review.</StepTitle>
+            <StepCopy>
+              It reads every changed file in context, then flags only what would actually block the
               merge.
-            </p>
-            <div className='mt-6 flex min-h-0 flex-1 flex-col'>
-              <ReviewPanel />
+            </StepCopy>
+            <div className='mt-auto pt-8'>
+              <ContextMap />
             </div>
           </BentoCard>
 
           <BentoCard className='lg:col-span-5'>
-            <StepLabel step='02' label='Understand' />
-            <h3 className='mt-4 text-xl leading-tight font-semibold tracking-tight lg:text-2xl'>
-              The diff doesn&apos;t lie.
-            </h3>
-            <p className='text-muted-foreground mt-2 max-w-md text-sm leading-relaxed'>
-              PurgeAI reasons over every changed line — and the code around it — not just the PR
-              title.
-            </p>
-            <div className='mt-auto pt-4'>
-              <DiffPreview />
+            <StepHeader label='Understand' />
+            <StepTitle>The diff doesn&apos;t lie.</StepTitle>
+            <StepCopy>
+              PurgeAI reasons over each changed line and the code around it — not just the PR title.
+            </StepCopy>
+            <ReasoningTrace />
+            <div className='mt-auto pt-6'>
+              <ReviewSignal />
             </div>
           </BentoCard>
 
           <BentoCard className='lg:col-span-5'>
-            <StepLabel step='03' label='Comment' />
-            <h3 className='mt-4 text-xl leading-tight font-semibold tracking-tight lg:text-2xl'>
-              Comments that end the thread.
-            </h3>
-            <p className='text-muted-foreground mt-2 max-w-md text-sm leading-relaxed'>
-              Feedback lands on the line — fix included.
-            </p>
-            <div className='mt-auto pt-4'>
-              <CommentPreview />
+            <StepHeader label='Comment' />
+            <StepTitle>Comments that end the thread.</StepTitle>
+            <StepCopy>Feedback lands on the exact line with a concrete fix, ready to apply.</StepCopy>
+            <div className='mt-auto pt-8'>
+              <CommentQuote />
             </div>
           </BentoCard>
 
-          <BentoCard className='md:col-span-2 lg:col-span-12'>
-            <div className='grid h-full lg:grid-cols-[minmax(0,0.68fr)_minmax(0,1.32fr)] lg:items-center lg:gap-10'>
-              <div>
-                <StepLabel step='04' label='Merge' />
-                <h3 className='mt-3 text-2xl leading-tight font-semibold tracking-tight lg:text-[28px]'>
-                  Green means merged.
-                </h3>
-                <p className='text-muted-foreground mt-2 max-w-md text-sm leading-relaxed'>
-                  Passing checks get approved and landed automatically. Failing ones come back with
-                  exactly what to fix.
-                </p>
-              </div>
-              <div className='mt-5 lg:mt-0'>
-                <MergePanel />
-              </div>
+          <BentoCard className='md:col-span-2 lg:col-span-7'>
+            <StepHeader label='Merge' />
+            <StepTitle>Green means merged.</StepTitle>
+            <StepCopy>
+              Passing checks get approved and landed automatically. Failing ones come back with
+              exactly what to fix.
+            </StepCopy>
+            <div className='mt-auto pt-8'>
+              <MergeChecklist />
             </div>
           </BentoCard>
         </div>
