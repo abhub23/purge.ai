@@ -1,7 +1,7 @@
 'use client';
 
 import { FC } from 'react';
-import { Button } from '@/components/ui/button';
+import { PebbleButton } from '@/components/ui/pebble-button';
 import NumberFlow from '@number-flow/react';
 import { BadgeCheck } from 'lucide-react';
 import { PricingTier } from '@/constants/price';
@@ -150,9 +150,7 @@ export const PricingCard: FC<PricingCardtype> = ({ tier, paymentFrequency }) => 
       </div>
 
       {/* Call to Action Button */}
-      <Button
-        variant='default'
-        size='lg'
+      <PebbleButton
         onClick={() => {
           if (tier.cta == 'Coming Soon') {
             toast.error('Coming Soon');
@@ -160,10 +158,10 @@ export const PricingCard: FC<PricingCardtype> = ({ tier, paymentFrequency }) => 
             handlePurchase(plan_id, price);
           }
         }}
-        className='relative z-10 h-12 w-full cursor-pointer rounded-lg bg-[#141413] text-lg text-[#f7f7f7] hover:bg-[#141413]'
+        className='relative z-10 h-12 w-full rounded-lg text-lg'
       >
         {tier.cta}
-      </Button>
+      </PebbleButton>
     </div>
   );
 };
