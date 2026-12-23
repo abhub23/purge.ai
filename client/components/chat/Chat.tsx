@@ -5,6 +5,7 @@ import {
   ConversationContent,
   ConversationScrollButton,
 } from '@/components/ai-elements/conversation';
+import DiffViewer from '@/components/review/DiffViewer';
 import {
   Sidebar,
   SidebarContent,
@@ -87,6 +88,8 @@ const AIChat = () => {
   const [selectedInsights, setSelectedInsights] = useState<string[]>([]);
   const [selectedMode, setSelectedMode] = useState<string[]>([]);
   const [firstName, setFirstName] = useState<string | null>(null);
+  const [view, setView] = useState<'chat' | 'diff'>('chat');
+  const [activePrUrl, setActivePrUrl] = useState<string | null>(null);
   const lastPrUrlRef = useRef<string | null>(null);
   const { messages, sendMessage, status, error, stop, regenerate, clearError, setMessages } =
     useChat({
@@ -98,6 +101,11 @@ const AIChat = () => {
 
   const prUrl = useMemo(() => extractGithubPrUrl(input), [input]);
   const prPreview = useMemo(() => (prUrl ? parseGithubPrUrl(prUrl) : null), [prUrl]);
+  const activePr = useMemo(
+    () => (activePrUrl ? parseGithubPrUrl(activePrUrl) : null),
+    [activePrUrl]
+  );
+  const activeProjectName = activePr ? `${activePr.owner}/${activePr.repo}` : null;
 
   useEffect(() => {
     const cachedName = window.localStorage.getItem(NAME_STORAGE_KEY);
@@ -190,6 +198,7 @@ const AIChat = () => {
 
     setInput('');
     lastPrUrlRef.current = url;
+    setActivePrUrl(url);
   };
 
   const handleRegenerate = (messageId?: string) => {
@@ -211,6 +220,8 @@ const AIChat = () => {
     clearError();
     setInput('');
     lastPrUrlRef.current = null;
+    setActivePrUrl(null);
+    setView('chat');
   };
 
   useEffect(() => {
@@ -295,9 +306,31 @@ const AIChat = () => {
             <SidebarGroupContent>
               <SidebarMenu>
                 <SidebarMenuItem>
-                  <SidebarMenuButton isActive className='cursor-pointer'>
+                  <SidebarMenuButton
+                    isActive={view === 'chat'}
+                    onClick={() => setView('chat')}
+                    className='cursor-pointer'
+                  >
                     <MessageSquare className='size-4' />
                     <span>Chat</span>
+                    {activeProjectName && (
+                      <span
+                        className='ml-2 truncate font-mono text-[10px] text-neutral-400'
+                        title={activeProjectName}
+                      >
+                        {activeProjectName}
+                      </span>
+                    )}
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                  <SidebarMenuButton
+                    isActive={view === 'diff'}
+                    onClick={() => setView('diff')}
+                    className='cursor-pointer'
+                  >
+                    <GitPullRequest className='size-4' />
+                    <span>Diff</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               </SidebarMenu>
@@ -311,13 +344,16 @@ const AIChat = () => {
           <SidebarTrigger className='cursor-pointer text-neutral-200 hover:bg-neutral-800 hover:text-neutral-200' />
         </header>
 
-        <div
-          className={cn(
-            'flex min-h-0 flex-1 flex-col overflow-hidden p-2',
-            !hasStarted && 'items-center justify-center'
-          )}
-        >
-          {hasStarted && (
+        {view === 'diff' ? (
+          <DiffViewer initialUrl={activePrUrl} onStartChat={() => setView('chat')} />
+        ) : (
+          <div
+            className={cn(
+              'flex min-h-0 flex-1 flex-col overflow-hidden p-2',
+              !hasStarted && 'items-center justify-center'
+            )}
+          >
+            {hasStarted && (
               <Conversation className='min-h-0 flex-1'>
           <ConversationContent>
             {dedupedMessages.map((message) => (
@@ -497,7 +533,8 @@ const AIChat = () => {
           <PromptInputSubmit disabled={!input} status={status} />
         </PromptInputToolbar>
       </PromptInput>
-        </div>
+          </div>
+        )}
       </main>
     </SidebarProvider>
   );
