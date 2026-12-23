@@ -13,6 +13,7 @@ import health from './modules/health/health.routes.js'
 import checkValidSession from './modules/check-valid-session/check-valid-session.routes.js'
 import orderPay from './modules/order-pay/order-pay.routes.js'
 import verifyPay from './modules/verify-payment/verify-payment.routes.js'
+import review from './modules/review/review.routes.js'
 
 const app = express();
 const helmet: (options?: HelmetOptions) => RequestHandler =
@@ -36,5 +37,6 @@ app.use('/api/chat', chat)
 app.use('/api/checkvalidsession', checkValidSession)
 app.use('/api/orderpay', orderPay)
 app.use('/api/verifypayment', verifyPay)
+app.use('/api/review', review)
 
 export default app;
