@@ -5,6 +5,19 @@ import {
   ConversationContent,
   ConversationScrollButton,
 } from '@/components/ai-elements/conversation';
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+  SidebarTrigger,
+} from '@/components/ui/sidebar';
 import { Message, MessageContent } from '@/components/ai-elements/message';
 import {
   PromptInput,
@@ -13,7 +26,8 @@ import {
   PromptInputToolbar,
   PromptInputTools,
 } from '@/components/ai-elements/prompt-input';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
+import { type CSSProperties, useEffect, useMemo, useRef, useState } from 'react';
 import { useChat } from '@ai-sdk/react';
 import { TextStreamChatTransport } from 'ai';
 import { BACKEND_URL } from '@/config/config';
@@ -218,22 +232,93 @@ const AIChat = () => {
   }, [error]);
 
   return (
-    <div className={cn('flex h-full flex-col', !hasStarted && 'items-center justify-center')}>
-      {hasStarted && (
-        <div className='flex items-center justify-end pr-1 pb-2'>
-          <Button
-            variant='ghost'
-            size='sm'
-            onClick={handleNewChat}
-            className='h-8 cursor-pointer gap-1.5 rounded-full px-3 text-xs text-neutral-400 hover:bg-neutral-800 hover:text-neutral-200'
-          >
-            <MessageSquarePlus className='size-3.5' />
-            New chat
-          </Button>
-        </div>
-      )}
-      {hasStarted && (
-        <Conversation className='min-h-0 flex-1'>
+    <SidebarProvider
+      className='dark h-full w-full overflow-hidden bg-neutral-900 text-neutral-300'
+      style={
+        {
+          '--sidebar-width': 'clamp(14rem, 22vw, 17rem)',
+          '--sidebar': '#171717',
+          '--sidebar-border': '#262626',
+        } as CSSProperties
+      }
+    >
+      <Sidebar
+        collapsible='offcanvas'
+        className='border-r border-neutral-800 bg-neutral-900 text-neutral-300'
+      >
+        <SidebarHeader className='p-3'>
+          {firstName ? (
+            <div className='flex items-center gap-2'>
+              {session?.image ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={session.image as string}
+                  alt={firstName}
+                  referrerPolicy='no-referrer'
+                  className='size-7 shrink-0 rounded-full object-cover'
+                />
+              ) : (
+                <span className='flex size-7 shrink-0 items-center justify-center rounded-full bg-emerald-700 text-xs font-semibold text-white'>
+                  {firstName[0]?.toUpperCase()}
+                </span>
+              )}
+              <span className='truncate text-sm font-medium text-neutral-200' title={firstName}>
+                {firstName}
+              </span>
+            </div>
+          ) : (
+            <Button
+              variant='outline'
+              asChild
+              className='w-full cursor-pointer rounded-full text-sm'
+            >
+              <Link href='/login'>Sign In</Link>
+            </Button>
+          )}
+        </SidebarHeader>
+
+        <SidebarContent className='p-2'>
+          <SidebarGroup>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                <SidebarMenuItem>
+                  <SidebarMenuButton onClick={handleNewChat} className='cursor-pointer'>
+                    <MessageSquarePlus className='size-4' />
+                    <span>New chat</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+          <SidebarGroup>
+            <SidebarGroupLabel>Review</SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                <SidebarMenuItem>
+                  <SidebarMenuButton isActive className='cursor-pointer'>
+                    <MessageSquare className='size-4' />
+                    <span>Chat</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        </SidebarContent>
+      </Sidebar>
+
+      <main className='flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden'>
+        <header className='flex h-11 shrink-0 items-center gap-2 bg-neutral-900 px-2'>
+          <SidebarTrigger className='cursor-pointer text-neutral-200 hover:bg-neutral-800 hover:text-neutral-200' />
+        </header>
+
+        <div
+          className={cn(
+            'flex min-h-0 flex-1 flex-col overflow-hidden p-2',
+            !hasStarted && 'items-center justify-center'
+          )}
+        >
+          {hasStarted && (
+              <Conversation className='min-h-0 flex-1'>
           <ConversationContent>
             {dedupedMessages.map((message) => (
               <div key={message.id}>
@@ -412,7 +497,9 @@ const AIChat = () => {
           <PromptInputSubmit disabled={!input} status={status} />
         </PromptInputToolbar>
       </PromptInput>
-    </div>
+        </div>
+      </main>
+    </SidebarProvider>
   );
 };
 

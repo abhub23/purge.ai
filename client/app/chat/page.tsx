@@ -7,10 +7,8 @@ export const metadata: Metadata = {
 
 const Chat = () => {
   return (
-    <div className='h-screen w-screen bg-neutral-900'>
-      <div className='relative mx-auto h-screen p-0 text-neutral-300 lg:p-2'>
-        <AIChat />
-      </div>
+    <div className='h-screen w-screen overflow-hidden bg-neutral-900 text-neutral-300'>
+      <AIChat />
     </div>
   );
 };
