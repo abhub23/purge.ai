@@ -191,7 +191,7 @@ const DiffViewer = ({
           className='flex min-w-0 items-start gap-1.5 font-medium text-neutral-100 hover:underline'
         >
           <GitPullRequest className='mt-0.5 size-3.5 shrink-0 text-neutral-400' />
-          <span className='break-words'>{data.pr.title}</span>
+          <span className='wrap-break-word'>{data.pr.title}</span>
         </a>
         <span className='font-mono text-[11px] leading-4 break-all text-neutral-500'>
           {data.pr.owner}/{data.pr.repo} #{data.pr.number} · @{data.pr.author} · +
@@ -247,7 +247,7 @@ const DiffViewer = ({
                       <span className='text-center text-neutral-500 select-none'>
                         {line.kind === 'add' ? '+' : line.kind === 'del' ? '-' : ' '}
                       </span>
-                      <span className='break-words whitespace-pre-wrap'>
+                      <span className='wrap-break-word whitespace-pre-wrap'>
                         {line.text || '\u00A0'}
                       </span>
                     </div>
