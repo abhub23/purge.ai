@@ -341,7 +341,7 @@ const AIChat = () => {
 
       <main className='flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden'>
         <header className='flex h-11 shrink-0 items-center gap-2 bg-neutral-900 px-2'>
-          <SidebarTrigger className='cursor-pointer text-neutral-200 hover:bg-neutral-800 hover:text-neutral-200' />
+          <SidebarTrigger className='mt-3.5 ml-0.5 size-9 cursor-pointer text-neutral-200 hover:bg-neutral-800 hover:text-neutral-200' />
         </header>
 
         {view === 'diff' ? (

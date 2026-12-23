@@ -2,9 +2,10 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import axios from 'axios';
-import { GitPullRequest, Loader2, MessageSquare } from 'lucide-react';
+import { GitPullRequest, MessageSquare } from 'lucide-react';
 import { cn } from 'cn';
 import { Button } from '@/components/ui/button';
+import { Skeleton } from '@/components/ui/skeleton';
 import api from '@/lib/axios';
 
 type DiffLine = {
@@ -125,9 +126,39 @@ const DiffViewer = ({
 
   if (loading) {
     return (
-      <div className='flex flex-1 flex-col items-center justify-center gap-3 p-6 text-center'>
-        <Loader2 className='size-5 animate-spin text-neutral-400' />
-        <p className='text-xs text-neutral-400'>Loading diff…</p>
+      <div className='flex min-h-0 flex-1 flex-col overflow-hidden'>
+        <div className='flex shrink-0 flex-col gap-2 border-b border-neutral-900 px-4 py-3'>
+          <Skeleton className='h-4 w-2/3 bg-neutral-800' />
+          <Skeleton className='h-3 w-1/2 bg-neutral-800' />
+        </div>
+        <div className='min-h-0 flex-1 space-y-4 overflow-hidden p-4'>
+          {Array.from({ length: 3 }, (_, fileIndex) => (
+            <div key={fileIndex} className='space-y-2'>
+              <div className='flex items-center gap-2 border-b border-neutral-900 pb-2'>
+                <Skeleton className='h-3 w-1/3 bg-neutral-800' />
+                <Skeleton className='h-3 w-8 bg-neutral-800' />
+                <Skeleton className='h-3 w-8 bg-neutral-800' />
+              </div>
+              {Array.from({ length: 4 }, (_, lineIndex) => (
+                <div
+                  key={lineIndex}
+                  className='grid grid-cols-[2.25rem_2.25rem_1.25rem_1fr] items-center gap-2'
+                >
+                  <Skeleton className='h-3 w-5 justify-self-end bg-neutral-800' />
+                  <Skeleton className='h-3 w-5 justify-self-end bg-neutral-800' />
+                  <Skeleton className='h-3 w-3 bg-neutral-800' />
+                  <Skeleton
+                    className={cn(
+                      'h-3 bg-neutral-800',
+                      lineIndex === 3 ? 'w-2/3' : 'w-full',
+                      fileIndex === 1 && lineIndex === 2 && 'w-3/4'
+                    )}
+                  />
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
     );
   }

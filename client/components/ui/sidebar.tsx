@@ -273,7 +273,7 @@ function SidebarTrigger({
       }}
       {...props}
     >
-      <PanelLeftIcon />
+      <PanelLeftIcon className="size-5" strokeWidth={1.75} />
       <span className="sr-only">Toggle Sidebar</span>
     </Button>
   )
