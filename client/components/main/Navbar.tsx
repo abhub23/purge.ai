@@ -70,7 +70,7 @@ export default function Navbar() {
       <div className='relative container flex h-16 max-w-screen-2xl items-center'>
         <div className='ml-4 hidden md:flex xl:ml-50'>
           <Link href='/' className='mr-6 flex items-center space-x-2'>
-            <Image src={'/purgeailogo.webp'} alt='aa' height={35} width={35} />
+            <Image src='/purgeai-mark.svg' alt='PurgeAI' height={29} width={34} unoptimized />
             <span className='hidden text-xl font-semibold sm:inline-block'>PurgeAI</span>
           </Link>
         </div>
@@ -105,7 +105,7 @@ export default function Navbar() {
         <div className='flex flex-1 items-center justify-between space-x-2'>
           <div className='ml-4 w-full flex-1 md:w-auto md:flex-none'>
             <Link href='/' className='mr-6 flex items-center space-x-2 md:hidden'>
-              <Image src={'/purgeailogo.webp'} alt='aa' height={30} width={30} />
+              <Image src='/purgeai-mark.svg' alt='PurgeAI' height={24} width={28} unoptimized />
               <span className='font-semibold'>PurgeAI</span>
             </Link>
           </div>

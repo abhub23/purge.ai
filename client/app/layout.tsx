@@ -11,7 +11,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(FRONTEND_URL as string),
   title: 'PurgeAI ● AI assistant for github PRs',
   icons: {
-    icon: '/purgeailogo.webp',
+    icon: [
+      { url: '/purgeai-mark.svg', type: 'image/svg+xml' },
+      { url: '/purgeai-mark-icon.png', type: 'image/png', sizes: '256x256' },
+    ],
   },
   description:
     'PurgeAI is a battle tested AI assistant designed and developed to help devs manage and review their PRs efficiently',

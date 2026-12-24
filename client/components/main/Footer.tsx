@@ -13,7 +13,7 @@ const Footer = () => {
           {/* Brand Section */}
           <div className='space-y-4'>
             <div className='flex items-center space-x-2'>
-              <Image src={'/purgeailogo.webp'} alt='footer' height={30} width={30} />
+              <Image src='/purgeai-mark.svg' alt='PurgeAI' height={24} width={28} unoptimized />
               <span className='text-lg font-bold'>PurgeAI</span>
             </div>
             <p className='max-w-xs text-sm text-[#a1a1a1] lg:text-base'>
