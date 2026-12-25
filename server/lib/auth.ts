@@ -12,7 +12,7 @@ import {
 
 export const auth = betterAuth({
   baseURL: BETTER_AUTH_URL,
-  trustedOrigins: [FRONTEND_URL],
+  trustedOrigins: isProd ? [FRONTEND_URL] : [FRONTEND_URL, 'http://localhost:*', 'http://127.0.0.1:*'],
 
   advanced: {
     useSecureCookies: isProd,

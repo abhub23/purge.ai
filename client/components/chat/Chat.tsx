@@ -9,13 +9,8 @@ import DiffViewer from '@/components/review/DiffViewer';
 import {
   Sidebar,
   SidebarContent,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarGroupLabel,
+  SidebarFooter,
   SidebarHeader,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
   SidebarProvider,
   SidebarTrigger,
 } from '@/components/ui/sidebar';
@@ -27,6 +22,7 @@ import {
   PromptInputToolbar,
   PromptInputTools,
 } from '@/components/ai-elements/prompt-input';
+import Image from 'next/image';
 import Link from 'next/link';
 import { type CSSProperties, useEffect, useMemo, useRef, useState } from 'react';
 import { useChat } from '@ai-sdk/react';
@@ -248,18 +244,82 @@ const AIChat = () => {
       style={
         {
           '--sidebar-width': 'clamp(14rem, 22vw, 17rem)',
-          '--sidebar': '#171717',
+          '--sidebar': '#101011',
           '--sidebar-border': '#262626',
         } as CSSProperties
       }
     >
       <Sidebar
         collapsible='offcanvas'
-        className='border-r border-neutral-800 bg-neutral-900 text-neutral-300'
+        className='border-r border-neutral-800/80 text-neutral-300'
       >
         <SidebarHeader className='p-3'>
+          <Link
+            href='/'
+            className='flex items-center gap-2 rounded-lg px-1 py-1 text-neutral-100 outline-none focus-visible:ring-2 focus-visible:ring-neutral-600'
+          >
+            <Image src='/purgeai-mark.svg' alt='' width={22} height={19} unoptimized />
+            <span className='text-sm font-semibold tracking-tight'>PurgeAI</span>
+          </Link>
+        </SidebarHeader>
+
+        <SidebarContent className='px-3 py-2'>
+          <button
+            type='button'
+            onClick={handleNewChat}
+            className='flex h-9 w-full cursor-pointer items-center gap-2 rounded-lg border border-neutral-800 bg-neutral-900/60 px-2.5 text-sm text-neutral-200 transition-colors hover:border-neutral-700 hover:bg-neutral-800'
+          >
+            <MessageSquarePlus className='size-4 text-neutral-400' />
+            <span>New chat</span>
+          </button>
+          <div className='mt-5'>
+            <p className='px-2.5 pb-1.5 font-mono text-[10px] tracking-[0.18em] text-neutral-500 uppercase'>
+              Review
+            </p>
+            <nav className='flex flex-col gap-0.5'>
+              <button
+                type='button'
+                onClick={() => setView('chat')}
+                aria-current={view === 'chat' ? 'page' : undefined}
+                className={cn(
+                  'flex h-9 w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 text-sm transition-colors',
+                  view === 'chat'
+                    ? 'bg-neutral-800 text-neutral-100'
+                    : 'text-neutral-400 hover:bg-neutral-800/50 hover:text-neutral-200'
+                )}
+              >
+                <MessageSquare className='size-4' />
+                <span>Chat</span>
+                {activeProjectName && (
+                  <span
+                    className='ml-auto truncate font-mono text-[10px] text-neutral-500'
+                    title={activeProjectName}
+                  >
+                    {activeProjectName}
+                  </span>
+                )}
+              </button>
+              <button
+                type='button'
+                onClick={() => setView('diff')}
+                aria-current={view === 'diff' ? 'page' : undefined}
+                className={cn(
+                  'flex h-9 w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 text-sm transition-colors',
+                  view === 'diff'
+                    ? 'bg-neutral-800 text-neutral-100'
+                    : 'text-neutral-400 hover:bg-neutral-800/50 hover:text-neutral-200'
+                )}
+              >
+                <GitPullRequest className='size-4' />
+                <span>Diff</span>
+              </button>
+            </nav>
+          </div>
+        </SidebarContent>
+
+        <SidebarFooter className='border-t border-neutral-800/80 p-3'>
           {firstName ? (
-            <div className='flex items-center gap-2'>
+            <div className='flex items-center gap-2 px-1'>
               {session?.image ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -269,74 +329,20 @@ const AIChat = () => {
                   className='size-7 shrink-0 rounded-full object-cover'
                 />
               ) : (
-                <span className='flex size-7 shrink-0 items-center justify-center rounded-full bg-emerald-700 text-xs font-semibold text-white'>
+                <span className='flex size-7 shrink-0 items-center justify-center rounded-full bg-neutral-700 text-xs font-semibold text-neutral-100'>
                   {firstName[0]?.toUpperCase()}
                 </span>
               )}
-              <span className='truncate text-sm font-medium text-neutral-200' title={firstName}>
+              <span className='truncate text-sm text-neutral-300' title={firstName}>
                 {firstName}
               </span>
             </div>
           ) : (
-            <Button
-              variant='outline'
-              asChild
-              className='w-full cursor-pointer rounded-full text-sm'
-            >
+            <Button variant='outline' asChild className='h-9 w-full cursor-pointer rounded-lg text-sm'>
               <Link href='/login'>Sign In</Link>
             </Button>
           )}
-        </SidebarHeader>
-
-        <SidebarContent className='p-2'>
-          <SidebarGroup>
-            <SidebarGroupContent>
-              <SidebarMenu>
-                <SidebarMenuItem>
-                  <SidebarMenuButton onClick={handleNewChat} className='cursor-pointer'>
-                    <MessageSquarePlus className='size-4' />
-                    <span>New chat</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
-          <SidebarGroup>
-            <SidebarGroupLabel>Review</SidebarGroupLabel>
-            <SidebarGroupContent>
-              <SidebarMenu>
-                <SidebarMenuItem>
-                  <SidebarMenuButton
-                    isActive={view === 'chat'}
-                    onClick={() => setView('chat')}
-                    className='cursor-pointer'
-                  >
-                    <MessageSquare className='size-4' />
-                    <span>Chat</span>
-                    {activeProjectName && (
-                      <span
-                        className='ml-2 truncate font-mono text-[10px] text-neutral-400'
-                        title={activeProjectName}
-                      >
-                        {activeProjectName}
-                      </span>
-                    )}
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <SidebarMenuButton
-                    isActive={view === 'diff'}
-                    onClick={() => setView('diff')}
-                    className='cursor-pointer'
-                  >
-                    <GitPullRequest className='size-4' />
-                    <span>Diff</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
-        </SidebarContent>
+        </SidebarFooter>
       </Sidebar>
 
       <main className='flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden'>

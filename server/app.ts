@@ -7,7 +7,7 @@ import type { HelmetOptions } from "helmet";
 import cookieParser from "cookie-parser";
 import { toNodeHandler } from 'better-auth/node'
 import { auth } from './lib/auth.js'
-import { FRONTEND_URL } from "./lib/config.js";
+import { FRONTEND_URL, isProd } from "./lib/config.js";
 import chat from './modules/chat/chat.routes.js';
 import health from './modules/health/health.routes.js'
 import checkValidSession from './modules/check-valid-session/check-valid-session.routes.js'
@@ -20,7 +20,7 @@ const helmet: (options?: HelmetOptions) => RequestHandler =
   createRequire(import.meta.url)("helmet");
 
 app.use(cors({
-  origin: [FRONTEND_URL],
+  origin: isProd ? [FRONTEND_URL] : [FRONTEND_URL, /^http:\/\/(localhost|127\.0\.0\.1):\d+$/],
   credentials: true
 }));
 
