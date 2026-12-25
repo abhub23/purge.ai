@@ -49,15 +49,15 @@ const VideoDialog = ({ trigger }: VideoDialogProps) => {
         showCloseButton={false}
         className='border-0 bg-transparent p-0 shadow-none backdrop-blur-none sm:max-w-5xl'
       >
-        <DialogTitle className='sr-only'>Purge AI demo</DialogTitle>
+        <DialogTitle className='sr-only'>Purge AI launch film</DialogTitle>
         <DialogDescription className='sr-only'>
-          A short walkthrough of how Purge AI reviews pull requests.
+          A short launch film for Purge AI.
         </DialogDescription>
 
         <div className='relative overflow-hidden rounded-xl border border-white/10 bg-black shadow-2xl'>
           <video
             ref={videoRef}
-            src='/PurgeAI.mp4'
+            src='/hook.mp4'
             className='h-auto max-h-[80vh] w-full object-contain'
             autoPlay
             muted
